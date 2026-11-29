@@ -4,6 +4,7 @@ from com.alipay.ams.api.model.notify_invoice_info import NotifyInvoiceInfo
 
 
 class AlipayCreditNoteNotify(AlipayNotify):
+    """Legacy notification entry. Use AlipayCreditNoteResultNotify for the current payload contract."""
 
     def __init__(self, notify_body):
         super(AlipayCreditNoteNotify, self).__init__()
@@ -17,6 +18,7 @@ class AlipayCreditNoteNotify(AlipayNotify):
 
     @property
     def notify_id(self):
+        """Legacy property. Current delivery notify_id belongs to the outer envelope, not the payload."""
         return self.__notify_id
 
     @notify_id.setter

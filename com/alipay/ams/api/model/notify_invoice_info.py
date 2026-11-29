@@ -50,7 +50,7 @@ class NotifyInvoiceInfo:
 
     @property
     def post_payment_credit_notes_amount(self):
-        """The cumulative refunded amount of all POST_PAYMENT credit notes."""
+        """Cumulative non-voided POST_PAYMENT credit note amount, including processing and failed refunds until voided; not the successfully refunded amount. Quoted zero when none."""
         return self.__post_payment_credit_notes_amount
 
     @post_payment_credit_notes_amount.setter
