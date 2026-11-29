@@ -13,6 +13,7 @@ class LineItem:
         self.__invoice_item_id = None  # type: str
         self.__description = None  # type: str
         self.__quantity = None  # type: str
+        self.__direction = None  # type: str
         self.__unit_amount = None  # type: Amount
         self.__item_amount = None  # type: Amount
         self.__metadata = None  # type: {str: (str,)}
@@ -61,13 +62,43 @@ class LineItem:
     @property
     def quantity(self):
         """
-        The quantity.
+        Quantity credited in quantity mode, from 1 to 999. Serialized as a JSON integer.
         """
         return self.__quantity
 
     @quantity.setter
     def quantity(self, value):
         self.__quantity = value
+    @property
+    def quantity_value(self):
+        """Quantity as a native integer, or None when absent."""
+        return self.__quantity_integer(self.__quantity)
+
+    @quantity_value.setter
+    def quantity_value(self, value):
+        if value is not None and type(value) is not int:
+            raise ValueError("Quantity must be an integer or None")
+        self.__quantity = value
+
+    @staticmethod
+    def __quantity_integer(value):
+        if value is None or type(value) is int:
+            return value
+        if isinstance(value, str):
+            digits = value[1:] if value.startswith(("+", "-")) else value
+            if digits and all(character in "0123456789" for character in digits):
+                return int(value)
+        raise ValueError("Quantity must be an integer or an integer string")
+
+    @property
+    def direction(self):
+        """Money flow: C credits the customer; D debits and subtracts itemAmount from the credit total."""
+        return self.__direction
+
+    @direction.setter
+    def direction(self, value):
+        self.__direction = value
+
     @property
     def unit_amount(self):
         """Gets the unit_amount of this LineItem.
@@ -113,7 +144,9 @@ class LineItem:
         if hasattr(self, "description") and self.description is not None:
             params['description'] = self.description
         if hasattr(self, "quantity") and self.quantity is not None:
-            params['quantity'] = self.quantity
+            params['quantity'] = self.quantity_value
+        if self.direction is not None:
+            params['direction'] = self.direction
         if hasattr(self, "unit_amount") and self.unit_amount is not None:
             params['unitAmount'] = self.unit_amount
         if hasattr(self, "item_amount") and self.item_amount is not None:
@@ -135,7 +168,10 @@ class LineItem:
         if 'description' in response_body:
             self.__description = response_body['description']
         if 'quantity' in response_body:
+            self.__quantity_integer(response_body['quantity'])
             self.__quantity = response_body['quantity']
+        if 'direction' in response_body:
+            self.__direction = response_body['direction']
         if 'unitAmount' in response_body:
             self.__unit_amount = Amount()
             self.__unit_amount.parse_rsp_body(response_body['unitAmount'])
