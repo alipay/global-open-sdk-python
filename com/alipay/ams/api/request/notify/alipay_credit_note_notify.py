@@ -1,5 +1,6 @@
 from com.alipay.ams.api.request.notify.alipay_notify import AlipayNotify
 from com.alipay.ams.api.model.credit_note_info import CreditNoteInfo
+from com.alipay.ams.api.model.line_item import LineItem
 from com.alipay.ams.api.model.notify_invoice_info import NotifyInvoiceInfo
 
 
@@ -17,6 +18,7 @@ class AlipayCreditNoteNotify(AlipayNotify):
 
     @property
     def notify_id(self):
+        """Legacy payload notification ID. Delivery deduplication uses outer envelope notify_id."""
         return self.__notify_id
 
     @notify_id.setter
@@ -25,6 +27,7 @@ class AlipayCreditNoteNotify(AlipayNotify):
 
     @property
     def credit_note_request_id(self):
+        """Merchant-assigned creation request ID shared across lifecycle events. Use it for correlation, not delivery deduplication."""
         return self.__credit_note_request_id
 
     @credit_note_request_id.setter
@@ -87,7 +90,7 @@ class AlipayCreditNoteNotify(AlipayNotify):
                 from com.alipay.ams.api.model.amount import Amount
                 self.__credit_note.total_amount = Amount()
                 self.__credit_note.total_amount.parse_rsp_body(cn["totalAmount"])
-            if "refundAmount" in cn:
+            if "refundAmount" in cn and cn["refundAmount"] is not None:
                 from com.alipay.ams.api.model.amount import Amount
                 self.__credit_note.refund_amount = Amount()
                 self.__credit_note.refund_amount.parse_rsp_body(cn["refundAmount"])
@@ -113,6 +116,12 @@ class AlipayCreditNoteNotify(AlipayNotify):
                 self.__credit_note.voided_at = cn["voidedAt"]
             if "createdAt" in cn:
                 self.__credit_note.created_at = cn["createdAt"]
+            if "items" in cn:
+                self.__credit_note.items = []
+                for item_body in cn["items"]:
+                    item = LineItem()
+                    item.parse_rsp_body(item_body)
+                    self.__credit_note.items.append(item)
         if "invoice" in notify:
             self.__invoice = NotifyInvoiceInfo()
             inv = notify["invoice"]

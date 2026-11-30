@@ -12,10 +12,11 @@ class LineItem:
         self.__type = None  # type: str
         self.__invoice_item_id = None  # type: str
         self.__description = None  # type: str
-        self.__quantity = None  # type: str
+        self.__quantity = None  # type: int
         self.__unit_amount = None  # type: Amount
         self.__item_amount = None  # type: Amount
         self.__metadata = None  # type: {str: (str,)}
+        self.__direction = None  # type: str
         
 
     @property
@@ -61,13 +62,22 @@ class LineItem:
     @property
     def quantity(self):
         """
-        The quantity.
+        Quantity credited, from 1 to 999. Present only in quantity mode.
         """
         return self.__quantity
 
     @quantity.setter
     def quantity(self, value):
         self.__quantity = value
+    @property
+    def direction(self):
+        """Money flow: C credits the customer; D debits the customer and subtracts itemAmount from the total."""
+        return self.__direction
+
+    @direction.setter
+    def direction(self, value):
+        self.__direction = value
+
     @property
     def unit_amount(self):
         """Gets the unit_amount of this LineItem.
@@ -120,6 +130,8 @@ class LineItem:
             params['itemAmount'] = self.item_amount
         if hasattr(self, "metadata") and self.metadata is not None:
             params['metadata'] = self.metadata
+        if hasattr(self, "direction") and self.direction is not None:
+            params['direction'] = self.direction
         return params
 
 
@@ -144,3 +156,5 @@ class LineItem:
             self.__item_amount.parse_rsp_body(response_body['itemAmount'])
         if 'metadata' in response_body:
             self.__metadata = response_body['metadata']
+        if 'direction' in response_body:
+            self.__direction = response_body['direction']

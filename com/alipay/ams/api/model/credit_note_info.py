@@ -62,7 +62,7 @@ class CreditNoteInfo:
 
     @property
     def refund_amount(self):
-        """The refund amount to the original payment method."""
+        """Saved planned original-method refund amount for refund-bearing POST_PAYMENT. Absent/null for note-only POST_PAYMENT and PRE_PAYMENT. Does not prove completion."""
         return self.__refund_amount
 
     @refund_amount.setter
@@ -71,7 +71,7 @@ class CreditNoteInfo:
 
     @property
     def refund_status(self):
-        """The refund tracking status."""
+        """Saved progress: REFUND_INITIATED, REFUND_SUCCEEDED, or REFUND_FAILED. Absent/null before progress and for note-only notes. PRE_PAYMENT uses NOT_APPLICABLE where represented."""
         return self.__refund_status
 
     @refund_status.setter
@@ -80,7 +80,7 @@ class CreditNoteInfo:
 
     @property
     def refund_id(self):
-        """The refund transaction ID in the payment system."""
+        """Saved payment-system reference when obtained. Absent/null beforehand, for note-only POST_PAYMENT and PRE_PAYMENT. Does not prove refund success."""
         return self.__refund_id
 
     @refund_id.setter
@@ -89,7 +89,7 @@ class CreditNoteInfo:
 
     @property
     def refund_destination(self):
-        """The refund destination. Valid values: REFUND, CREDIT_BALANCE."""
+        """Original-method routing REFUND. Present when supplied at creation; absent/null otherwise."""
         return self.__refund_destination
 
     @refund_destination.setter
@@ -98,7 +98,7 @@ class CreditNoteInfo:
 
     @property
     def reason(self):
-        """The structured reason code."""
+        """Structured reason: DUPLICATE, FRAUDULENT, ORDER_CHANGE, PRODUCT_UNSATISFACTORY, PRICE_ADJUSTMENT, or OTHER."""
         return self.__reason
 
     @reason.setter
@@ -161,7 +161,7 @@ class CreditNoteInfo:
 
     @property
     def created_at(self):
-        """The creation timestamp. ISO 8601 format."""
+        """Creation timestamp in ISO 8601 text. Not a lifecycle event ordering key."""
         return self.__created_at
 
     @created_at.setter
