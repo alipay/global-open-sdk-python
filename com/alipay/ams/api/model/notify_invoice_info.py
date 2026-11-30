@@ -23,7 +23,7 @@ class NotifyInvoiceInfo:
 
     @property
     def invoice_status(self):
-        """The invoice status at the time of the credit note event."""
+        """Invoice lifecycle: DRAFT, OPEN, PAID, UNCOLLECTIBLE, or VOID. Typically OPEN for PRE_PAYMENT and PAID for POST_PAYMENT."""
         return self.__invoice_status
 
     @invoice_status.setter
@@ -50,7 +50,7 @@ class NotifyInvoiceInfo:
 
     @property
     def post_payment_credit_notes_amount(self):
-        """Cumulative non-voided POST_PAYMENT amount, including processing and failed refunds until voided. It is not the successfully refunded amount; quoted zero when none."""
+        """Cumulative non-voided POST_PAYMENT credit-note amount, including processing/failed refunds until voided. Not the successfully refunded total; does not alter invoice total."""
         return self.__post_payment_credit_notes_amount
 
     @post_payment_credit_notes_amount.setter

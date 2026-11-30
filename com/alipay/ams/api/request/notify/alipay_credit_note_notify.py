@@ -18,7 +18,7 @@ class AlipayCreditNoteNotify(AlipayNotify):
 
     @property
     def notify_id(self):
-        """Legacy payload notification ID. Current delivery deduplication uses outer envelope notify_id."""
+        """Legacy payload notification ID. Delivery deduplication uses outer envelope notify_id."""
         return self.__notify_id
 
     @notify_id.setter
@@ -27,7 +27,7 @@ class AlipayCreditNoteNotify(AlipayNotify):
 
     @property
     def credit_note_request_id(self):
-        """Creation request ID shared by all lifecycle events. Correlate with this ID; deduplicate deliveries with outer notify_id."""
+        """Merchant-assigned creation request ID shared across lifecycle events. Use it for correlation, not delivery deduplication."""
         return self.__credit_note_request_id
 
     @credit_note_request_id.setter
@@ -90,12 +90,10 @@ class AlipayCreditNoteNotify(AlipayNotify):
                 from com.alipay.ams.api.model.amount import Amount
                 self.__credit_note.total_amount = Amount()
                 self.__credit_note.total_amount.parse_rsp_body(cn["totalAmount"])
-            if "refundAmount" in cn:
-                self.__credit_note.refund_amount = None
-                if cn["refundAmount"] is not None:
-                    from com.alipay.ams.api.model.amount import Amount
-                    self.__credit_note.refund_amount = Amount()
-                    self.__credit_note.refund_amount.parse_rsp_body(cn["refundAmount"])
+            if "refundAmount" in cn and cn["refundAmount"] is not None:
+                from com.alipay.ams.api.model.amount import Amount
+                self.__credit_note.refund_amount = Amount()
+                self.__credit_note.refund_amount.parse_rsp_body(cn["refundAmount"])
             if "refundStatus" in cn:
                 self.__credit_note.refund_status = cn["refundStatus"]
             if "refundId" in cn:
@@ -119,13 +117,11 @@ class AlipayCreditNoteNotify(AlipayNotify):
             if "createdAt" in cn:
                 self.__credit_note.created_at = cn["createdAt"]
             if "items" in cn:
-                self.__credit_note.items = None
-                if cn["items"] is not None:
-                    self.__credit_note.items = []
-                    for item_body in cn["items"]:
-                        item = LineItem()
-                        item.parse_rsp_body(item_body)
-                        self.__credit_note.items.append(item)
+                self.__credit_note.items = []
+                for item_body in cn["items"]:
+                    item = LineItem()
+                    item.parse_rsp_body(item_body)
+                    self.__credit_note.items.append(item)
         if "invoice" in notify:
             self.__invoice = NotifyInvoiceInfo()
             inv = notify["invoice"]
