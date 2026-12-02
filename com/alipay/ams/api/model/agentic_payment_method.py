@@ -14,7 +14,7 @@ class AgenticPaymentMethod:
     @property
     def payment_method_type(self):
         """
-        Payment method type. Case-sensitive supported values: CARD, AlipayCN, AlipayHK, MPay. See the enclosing API paymentMethod description for scenario rules.
+        Payment method type. Supported case-sensitive values are CARD, AlipayCN, AlipayHK, and MPay.
         """
         return self.__payment_method_type
 
@@ -24,7 +24,7 @@ class AgenticPaymentMethod:
     @property
     def payment_method_id(self):
         """
-        Opaque Antom payment method reference. Pass unchanged. Omit for createBindingSession; conditionally required for createAuthenticationSession and required for inquirePaymentToken. See the enclosing API description.
+        Payment method identifier returned by inquireAccountInfo. Pass the selected asset reference unchanged.
         """
         return self.__payment_method_id
 
@@ -34,7 +34,7 @@ class AgenticPaymentMethod:
     @property
     def selected_card_brand(self):
         """
-        Case-sensitive card brand: VISA or MASTERCARD. Omit for APM. Requiredness and supported combinations depend on the API and scenario; see the enclosing API paymentMethod description.
+        Case-sensitive card brand. Supported card values are VISA and MASTERCARD. Omit for APM; see the operation for required combinations.
         """
         return self.__selected_card_brand
 

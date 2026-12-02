@@ -13,7 +13,7 @@ class AgenticDeclineThreshold:
     @property
     def currency(self):
         """
-        Authorization currency, using an ISO 4217 three-letter code. Required when declineThreshold is present. Required for applicable A+ mandate authorization.
+        Authorization currency as an ISO 4217 three-letter code.
         """
         return self.__currency
 
@@ -23,7 +23,7 @@ class AgenticDeclineThreshold:
     @property
     def value(self):
         """
-        Authorized amount as a positive integer string in the smallest currency unit, paired with currency. Zero, fractions, negative signs, exponents and separators are not allowed. Required for applicable A+ mandate authorization.
+        Authorized cumulative amount as a positive integer string in the smallest currency unit. Do not use zero, fractions, negatives, exponents, or separators.
         """
         return self.__value
 

@@ -1,6 +1,6 @@
 import json
 from com.alipay.ams.api.model.agentic_mandate_intent import AgenticMandateIntent
-from com.alipay.ams.api.model.order import Order
+from com.alipay.ams.api.model.agentic_session_order import AgenticSessionOrder
 
 
 
@@ -10,13 +10,13 @@ class AgenticMandate:
         
         self.__mandate_id = None  # type: str
         self.__intent = None  # type: AgenticMandateIntent
-        self.__order = None  # type: Order
+        self.__order = None  # type: AgenticSessionOrder
         
 
     @property
     def mandate_id(self):
         """
-        CreateBindingSession: Caller-provided Antom mandate identifier. Required when authorizeOnBind&#x3D;true and reused unchanged by inquirePaymentToken. Forbidden when authorizeOnBind&#x3D;false. Not a channel mandate ID or an idempotency key. CreateAuthenticationSession: Non-empty caller-generated Antom mandate handle, unique within merchant, userId and agent.agentId scope. Reuse unchanged in inquirePaymentToken. Not a channel mandate ID or request idempotency key. Required for createAuthenticationSession; use the createBindingSession parameter table for that session scenario.
+        Caller-provided mandate identifier. Reuse it unchanged as mandateId in inquirePaymentToken.
         """
         return self.__mandate_id
 
@@ -67,5 +67,5 @@ class AgenticMandate:
             self.__intent = AgenticMandateIntent()
             self.__intent.parse_rsp_body(response_body['intent'])
         if 'order' in response_body:
-            self.__order = Order()
+            self.__order = AgenticSessionOrder()
             self.__order.parse_rsp_body(response_body['order'])

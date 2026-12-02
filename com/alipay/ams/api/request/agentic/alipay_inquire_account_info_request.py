@@ -1,6 +1,6 @@
 import json
-from com.alipay.ams.api.model.agentic_agent_info import AgenticAgentInfo
-from com.alipay.ams.api.model.env import Env
+from com.alipay.ams.api.model.agentic_account_agent_info import AgenticAccountAgentInfo
+from com.alipay.ams.api.model.agentic_account_env import AgenticAccountEnv
 
 
 
@@ -12,8 +12,8 @@ class AlipayInquireAccountInfoRequest(AlipayRequest):
 
         self.__request_id = None  # type: str
         self.__user_login_id = None  # type: str
-        self.__agent = None  # type: AgenticAgentInfo
-        self.__env = None  # type: Env
+        self.__agent = None  # type: AgenticAccountAgentInfo
+        self.__env = None  # type: AgenticAccountEnv
         
 
     @property
@@ -29,7 +29,7 @@ class AlipayInquireAccountInfoRequest(AlipayRequest):
     @property
     def user_login_id(self):
         """
-        User email address. This SDK field is a string; no email-format validation is imposed.
+        Email address of the user.
         """
         return self.__user_login_id
 
@@ -84,8 +84,8 @@ class AlipayInquireAccountInfoRequest(AlipayRequest):
         if 'userLoginId' in response_body:
             self.__user_login_id = response_body['userLoginId']
         if 'agent' in response_body:
-            self.__agent = AgenticAgentInfo()
+            self.__agent = AgenticAccountAgentInfo()
             self.__agent.parse_rsp_body(response_body['agent'])
         if 'env' in response_body:
-            self.__env = Env()
+            self.__env = AgenticAccountEnv()
             self.__env.parse_rsp_body(response_body['env'])

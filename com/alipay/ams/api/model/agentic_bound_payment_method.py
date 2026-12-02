@@ -15,7 +15,7 @@ class AgenticBoundPaymentMethod:
     @property
     def payment_method_type(self):
         """
-        Payment method type. The closed, case-sensitive values are CARD, AlipayCN, AlipayHK and MPay. Internal wallet names with underscores are not public values; unsupported values return PARAM_ILLEGAL/F. Supported values (case-sensitive): CARD, AlipayCN, AlipayHK, MPay.
+        Payment method type. Supported case-sensitive values are CARD, AlipayCN, AlipayHK, and MPay.
         """
         return self.__payment_method_type
 
@@ -25,7 +25,7 @@ class AgenticBoundPaymentMethod:
     @property
     def payment_method_id(self):
         """
-        An opaque payment method reference returned by Antom for subsequent Agentic Payment calls. Do not parse it or depend on its format, lifetime or reuse count. This is not a payment credential or channel token.
+        Payment method identifier returned by inquireAccountInfo. Pass the selected asset reference unchanged.
         """
         return self.__payment_method_id
 

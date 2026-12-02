@@ -1,7 +1,7 @@
 import json
 from com.alipay.ams.api.model.agentic_decline_threshold import AgenticDeclineThreshold
-from com.alipay.ams.api.model.merchant import Merchant
-from com.alipay.ams.api.model.merchant import Merchant
+from com.alipay.ams.api.model.agentic_intent_merchant import AgenticIntentMerchant
+from com.alipay.ams.api.model.agentic_intent_merchant import AgenticIntentMerchant
 
 
 
@@ -12,8 +12,8 @@ class AgenticMandateIntent:
         self.__decline_threshold = None  # type: AgenticDeclineThreshold
         self.__effective_from_time = None  # type: str
         self.__effective_until_time = None  # type: str
-        self.__preferred_merchant = None  # type: Merchant
-        self.__allowed_merchant = None  # type: [Merchant]
+        self.__preferred_merchant = None  # type: AgenticIntentMerchant
+        self.__allowed_merchant = None  # type: [AgenticIntentMerchant]
         self.__consumer_prompt = None  # type: str
         self.__intent_desc = None  # type: str
         
@@ -31,7 +31,7 @@ class AgenticMandateIntent:
     @property
     def effective_from_time(self):
         """
-        Intent start time. Required for AUTONOMOUS authorization with recurrence or agent_recurrence time constraints. This does not imply support for purchaseType&#x3D;RECURRING. Wire value is an RFC 3339 / ISO 8601 string with a timezone, up to 64 characters; it is not converted to a date object.
+        Start time of the intent as an ISO 8601 string with a timezone.
         """
         return self.__effective_from_time
 
@@ -41,7 +41,7 @@ class AgenticMandateIntent:
     @property
     def effective_until_time(self):
         """
-        CreateBindingSession: Intent expiration time. Must be later than the current time. Required for applicable A+ mandate bind-and-authorize scenarios. Wire value is an RFC 3339 / ISO 8601 string with a timezone, up to 64 characters; it is not converted to a date object. CreateAuthenticationSession: Intent expiration time. Must be later than the current time. Must also be later than effectiveFromTime. Required for applicable Visa and A+ mandate scenarios; for Mastercard recurrence it applies when the source authorization contains an end time. Wire value is an RFC 3339 / ISO 8601 string with a timezone, up to 64 characters; it is not converted to a date object.
+        Expiration time of the intent as an ISO 8601 string with a timezone. It must be later than the current time.
         """
         return self.__effective_until_time
 
@@ -61,7 +61,7 @@ class AgenticMandateIntent:
     @property
     def allowed_merchant(self):
         """
-        Allowed merchants for autonomous authorization. Must not be an empty array when supplied. Deduplicate by referenceMerchantId or normalized domain. No separate item-count limit is specified; the total AMS message-size limit applies.
+        Allowed merchants for autonomous authorization. Do not supply an empty array. Deduplicate by referenceMerchantId or normalized domain.
         """
         return self.__allowed_merchant
 
@@ -71,7 +71,7 @@ class AgenticMandateIntent:
     @property
     def consumer_prompt(self):
         """
-        Original user intent. Required for the applicable A+ mandate authorization scenario. The documented maximum length is 1M; the document does not define its exact numeric value or whether it counts characters or bytes. No numeric maxLength is imposed here.
+        Original intent provided by the user. Maximum length: 4096 characters.
         """
         return self.__consumer_prompt
 
@@ -81,7 +81,7 @@ class AgenticMandateIntent:
     @property
     def intent_desc(self):
         """
-        CreateBindingSession: Structured authorization summary produced by the caller. Required for applicable A+ mandate bind-and-authorize scenarios. CreateAuthenticationSession: Structured authorization summary produced by the caller. Required for Visa initiatePurchaseInstruction; optional for its composite path when the source authorization contains a description. For Mastercard, optional when the source intent has a description. Not consumed by A+, whose original expression uses consumerPrompt.
+        Summary of the user authorization intent.
         """
         return self.__intent_desc
 
@@ -122,12 +122,12 @@ class AgenticMandateIntent:
         if 'effectiveUntilTime' in response_body:
             self.__effective_until_time = response_body['effectiveUntilTime']
         if 'preferredMerchant' in response_body:
-            self.__preferred_merchant = Merchant()
+            self.__preferred_merchant = AgenticIntentMerchant()
             self.__preferred_merchant.parse_rsp_body(response_body['preferredMerchant'])
         if 'allowedMerchant' in response_body:
             self.__allowed_merchant = []
             for item in response_body['allowedMerchant']:
-                obj = Merchant()
+                obj = AgenticIntentMerchant()
                 obj.parse_rsp_body(item)
                 self.__allowed_merchant.append(obj)
         if 'consumerPrompt' in response_body:

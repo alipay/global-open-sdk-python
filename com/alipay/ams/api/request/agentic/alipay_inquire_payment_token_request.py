@@ -1,7 +1,7 @@
 import json
-from com.alipay.ams.api.model.agentic_agent_info import AgenticAgentInfo
+from com.alipay.ams.api.model.agentic_session_agent_info import AgenticSessionAgentInfo
 from com.alipay.ams.api.model.agentic_payment_method import AgenticPaymentMethod
-from com.alipay.ams.api.model.order import Order
+from com.alipay.ams.api.model.agentic_token_order import AgenticTokenOrder
 
 
 
@@ -13,17 +13,17 @@ class AlipayInquirePaymentTokenRequest(AlipayRequest):
 
         self.__payment_token_request_id = None  # type: str
         self.__user_login_id = None  # type: str
-        self.__agent = None  # type: AgenticAgentInfo
+        self.__agent = None  # type: AgenticSessionAgentInfo
         self.__payment_method = None  # type: AgenticPaymentMethod
         self.__mandate_id = None  # type: str
         self.__metadata = None  # type: str
-        self.__order = None  # type: Order
+        self.__order = None  # type: AgenticTokenOrder
         
 
     @property
     def payment_token_request_id(self):
         """
-        Authorization-context correlation identifier. Normally reuse createAuthenticationSession.authenticationRequestId. For A+ bind-and-authorize and CARD + MASTERCARD + authorizeOnBind&#x3D;true + IMMEDIATE, reuse createBindingSession.bindingRequestId and do not call createAuthenticationSession again for that authorization. No idempotency guarantee. mandateId continues to identify the Antom authorization context.
+        Authorization-context reference. Reuse the creating authenticationRequestId or bindingRequestId. Do not authorize the same bind-and-authorize context again.
         """
         return self.__payment_token_request_id
 
@@ -33,7 +33,7 @@ class AlipayInquirePaymentTokenRequest(AlipayRequest):
     @property
     def user_login_id(self):
         """
-        An opaque user identifier within the merchant scope. Do not include unnecessary personal information.
+        Email address of the user.
         """
         return self.__user_login_id
 
@@ -63,7 +63,7 @@ class AlipayInquirePaymentTokenRequest(AlipayRequest):
     @property
     def mandate_id(self):
         """
-        Antom mandate handle paired with paymentMethodId. Reuse the mandateId from the preceding authentication or bind-and-authorize request unchanged. Not a channel mandate ID or an idempotency key.
+        Mandate identifier from the creating authentication or bind-and-authorize request. Reuse mandate.mandateId unchanged.
         """
         return self.__mandate_id
 
@@ -73,7 +73,7 @@ class AlipayInquirePaymentTokenRequest(AlipayRequest):
     @property
     def metadata(self):
         """
-        String metadata. The request parameter table specifies the L2 mandate hash (sdHash) for Mastercard IMMEDIATE and AUTONOMOUS, taken unchanged from the successful authentication session or the matching Mastercard IMMEDIATE binding session. Mastercard AUTONOMOUS also requires the complete Agent-signed L3 mandate (serializedMandate). Keep it associated with the same authorization context; do not parse or rewrite it. The public table does not specify the internal encoding of these contents. No additional top-level sdHash or serializedMandate field is defined.
+        Mastercard metadata as a JSON string. Include sdHash from the same authorization result query or notification. AUTONOMOUS also requires the Agent-signed serializedMandate.
         """
         return self.__metadata
 
@@ -124,7 +124,7 @@ class AlipayInquirePaymentTokenRequest(AlipayRequest):
         if 'userLoginId' in response_body:
             self.__user_login_id = response_body['userLoginId']
         if 'agent' in response_body:
-            self.__agent = AgenticAgentInfo()
+            self.__agent = AgenticSessionAgentInfo()
             self.__agent.parse_rsp_body(response_body['agent'])
         if 'paymentMethod' in response_body:
             self.__payment_method = AgenticPaymentMethod()
@@ -134,5 +134,5 @@ class AlipayInquirePaymentTokenRequest(AlipayRequest):
         if 'metadata' in response_body:
             self.__metadata = response_body['metadata']
         if 'order' in response_body:
-            self.__order = Order()
+            self.__order = AgenticTokenOrder()
             self.__order.parse_rsp_body(response_body['order'])

@@ -29,7 +29,7 @@ class AlipayCreateAuthenticationSessionResponse(AlipayResponse):
     @property
     def normal_url(self):
         """
-        Authentication intermediate-page URL. Required when result.resultStatus&#x3D;S.
+        URL of the user session page. Returned when session creation succeeds.
         """
         return self.__normal_url
 
@@ -39,7 +39,7 @@ class AlipayCreateAuthenticationSessionResponse(AlipayResponse):
     @property
     def sd_hash(self):
         """
-        Mastercard L2 mandate hash. Required when result.resultStatus&#x3D;S for Mastercard IMMEDIATE/AUTONOMOUS. No separate length limit is specified; the total AMS message-size limit applies.
+        L2 mandate hash generated under Mastercard Agent Pay.
         """
         return self.__sd_hash
 
@@ -49,7 +49,7 @@ class AlipayCreateAuthenticationSessionResponse(AlipayResponse):
     @property
     def authentication_session_expiry_time(self):
         """
-        Authentication session expiration time, required when result.resultStatus&#x3D;S. If redirect is not completed by then, the session ends and authentication remains incomplete. Use a new authenticationRequestId to create a new session. Wire value is an RFC 3339 / ISO 8601 string with a timezone, up to 64 characters; it is not converted to a date object.
+        Authentication session expiration time as an ISO 8601 string with a timezone. Returned for S. After expiry, create a new session with a new authenticationRequestId.
         """
         return self.__authentication_session_expiry_time
 
