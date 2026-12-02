@@ -11,6 +11,7 @@ class CardLimitInfo:
         self.__monthly_limit_max = None  # type: str
         self.__per_transaction_limit_max = None  # type: str
         self.__per_card_limit_max = None  # type: str
+        self.__per_transaction_limit_uplift_percent = None  # type: int
         
 
     @property
@@ -63,6 +64,16 @@ class CardLimitInfo:
     @per_card_limit_max.setter
     def per_card_limit_max(self, value):
         self.__per_card_limit_max = value
+    @property
+    def per_transaction_limit_uplift_percent(self):
+        """
+        Per-transaction uplift, 0-100 inclusive. applyCard requires a valid explicit perTransactionLimitMax. updateCard needs no base. Omission/null leaves it unset on applyCard or unchanged on updateCard.
+        """
+        return self.__per_transaction_limit_uplift_percent
+
+    @per_transaction_limit_uplift_percent.setter
+    def per_transaction_limit_uplift_percent(self, value):
+        self.__per_transaction_limit_uplift_percent = value
 
 
     
@@ -79,6 +90,8 @@ class CardLimitInfo:
             params['perTransactionLimitMax'] = self.per_transaction_limit_max
         if hasattr(self, "per_card_limit_max") and self.per_card_limit_max is not None:
             params['perCardLimitMax'] = self.per_card_limit_max
+        if hasattr(self, "per_transaction_limit_uplift_percent") and self.per_transaction_limit_uplift_percent is not None:
+            params['perTransactionLimitUpliftPercent'] = self.per_transaction_limit_uplift_percent
         return params
 
 
@@ -95,3 +108,5 @@ class CardLimitInfo:
             self.__per_transaction_limit_max = response_body['perTransactionLimitMax']
         if 'perCardLimitMax' in response_body:
             self.__per_card_limit_max = response_body['perCardLimitMax']
+        if 'perTransactionLimitUpliftPercent' in response_body:
+            self.__per_transaction_limit_uplift_percent = response_body['perTransactionLimitUpliftPercent']
