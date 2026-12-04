@@ -23,7 +23,7 @@ class AlipayInquirePaymentTokenRequest(AlipayRequest):
     @property
     def payment_token_request_id(self):
         """
-        Authorization-context correlation identifier. Normally reuse createAuthenticationSession.authenticationRequestId. For A+ bind-and-authorize and CARD + MASTERCARD + authorizeOnBind&#x3D;true + IMMEDIATE, reuse createBindingSession.bindingRequestId and do not call createAuthenticationSession again for that authorization. No idempotency guarantee. mandateId continues to identify the Antom authorization context.
+        Authorization-context reference. Reuse the creating authenticationRequestId or bindingRequestId. Do not authorize the same bind-and-authorize context again. Maximum length: 64 characters.
         """
         return self.__payment_token_request_id
 
@@ -33,7 +33,7 @@ class AlipayInquirePaymentTokenRequest(AlipayRequest):
     @property
     def user_login_id(self):
         """
-        An opaque user identifier within the merchant scope. Do not include unnecessary personal information.
+        Email address of the user. Maximum length: 64 characters.
         """
         return self.__user_login_id
 
@@ -63,7 +63,7 @@ class AlipayInquirePaymentTokenRequest(AlipayRequest):
     @property
     def mandate_id(self):
         """
-        Antom mandate handle paired with paymentMethodId. Reuse the mandateId from the preceding authentication or bind-and-authorize request unchanged. Not a channel mandate ID or an idempotency key.
+        Mandate identifier from the creating authentication or bind-and-authorize request. Reuse mandate.mandateId unchanged. Maximum length: 64 characters.
         """
         return self.__mandate_id
 
@@ -73,7 +73,7 @@ class AlipayInquirePaymentTokenRequest(AlipayRequest):
     @property
     def metadata(self):
         """
-        String metadata. The request parameter table specifies the L2 mandate hash (sdHash) for Mastercard IMMEDIATE and AUTONOMOUS, taken unchanged from the successful authentication session or the matching Mastercard IMMEDIATE binding session. Mastercard AUTONOMOUS also requires the complete Agent-signed L3 mandate (serializedMandate). Keep it associated with the same authorization context; do not parse or rewrite it. The public table does not specify the internal encoding of these contents. No additional top-level sdHash or serializedMandate field is defined.
+        Mastercard metadata as a JSON string. Include sdHash from the same authorization result query or notification. AUTONOMOUS also requires the Agent-signed serializedMandate.
         """
         return self.__metadata
 

@@ -29,7 +29,7 @@ class AlipayInquireAccountInfoRequest(AlipayRequest):
     @property
     def user_login_id(self):
         """
-        User email address. This SDK field is a string; no email-format validation is imposed.
+        Email address of the user. Maximum length: 64 characters.
         """
         return self.__user_login_id
 
