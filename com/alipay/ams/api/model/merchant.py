@@ -22,6 +22,7 @@ class Merchant:
         self.__account_last_modified = None  # type: AccountLastModified
         self.__merchant_url = None  # type: str
         self.__merchant_country_code = None  # type: str
+        self.__merchant_region = None  # type: str
         
 
     @property
@@ -144,6 +145,16 @@ class Merchant:
     @merchant_country_code.setter
     def merchant_country_code(self, value):
         self.__merchant_country_code = value
+    @property
+    def merchant_region(self):
+        """
+        Country or region where the merchant operates. Use an ISO 3166-1 alpha-2 two-letter code. Maximum length: 2 characters.
+        """
+        return self.__merchant_region
+
+    @merchant_region.setter
+    def merchant_region(self, value):
+        self.__merchant_region = value
 
 
     
@@ -174,6 +185,8 @@ class Merchant:
             params['merchantUrl'] = self.merchant_url
         if hasattr(self, "merchant_country_code") and self.merchant_country_code is not None:
             params['merchantCountryCode'] = self.merchant_country_code
+        if hasattr(self, "merchant_region") and self.merchant_region is not None:
+            params['merchantRegion'] = self.merchant_region
         return params
 
 
@@ -208,3 +221,5 @@ class Merchant:
             self.__merchant_url = response_body['merchantUrl']
         if 'merchantCountryCode' in response_body:
             self.__merchant_country_code = response_body['merchantCountryCode']
+        if 'merchantRegion' in response_body:
+            self.__merchant_region = response_body['merchantRegion']
