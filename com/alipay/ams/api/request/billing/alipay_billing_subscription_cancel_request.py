@@ -1,5 +1,6 @@
 import json
 from com.alipay.ams.api.model.billing_subscription_cancel_cancellation_details import BillingSubscriptionCancelCancellationDetails
+from com.alipay.ams.api.model.amount import Amount
 
 
 
@@ -14,6 +15,8 @@ class AlipayBillingSubscriptionCancelRequest(AlipayRequest):
         self.__cancellation_reason = None  # type: str
         self.__cancellation_details = None  # type: BillingSubscriptionCancelCancellationDetails
         self.__proration_behavior = None  # type: str
+        self.__is_full_refund = None  # type: str
+        self.__refund_amount = None  # type: Amount
         
 
     @property
@@ -66,6 +69,26 @@ class AlipayBillingSubscriptionCancelRequest(AlipayRequest):
     @proration_behavior.setter
     def proration_behavior(self, value):
         self.__proration_behavior = value
+    @property
+    def is_full_refund(self):
+        """
+        Full refund selector for enabled prepaid TERMINATE. \&quot;true\&quot; refunds the current-period eligible balance and excludes refundAmount. \&quot;false\&quot; or omission is neutral. Not nullable.
+        """
+        return self.__is_full_refund
+
+    @is_full_refund.setter
+    def is_full_refund(self, value):
+        self.__is_full_refund = value
+    @property
+    def refund_amount(self):
+        """Gets the refund_amount of this AlipayBillingSubscriptionCancelRequest.
+        
+        """
+        return self.__refund_amount
+
+    @refund_amount.setter
+    def refund_amount(self, value):
+        self.__refund_amount = value
 
 
     def to_ams_json(self): 
@@ -85,6 +108,10 @@ class AlipayBillingSubscriptionCancelRequest(AlipayRequest):
             params['cancellationDetails'] = self.cancellation_details
         if hasattr(self, "proration_behavior") and self.proration_behavior is not None:
             params['prorationBehavior'] = self.proration_behavior
+        if hasattr(self, "is_full_refund") and self.is_full_refund is not None:
+            params['isFullRefund'] = self.is_full_refund
+        if hasattr(self, "refund_amount") and self.refund_amount is not None:
+            params['refundAmount'] = self.refund_amount
         return params
 
 
@@ -102,3 +129,8 @@ class AlipayBillingSubscriptionCancelRequest(AlipayRequest):
             self.__cancellation_details.parse_rsp_body(response_body['cancellationDetails'])
         if 'prorationBehavior' in response_body:
             self.__proration_behavior = response_body['prorationBehavior']
+        if 'isFullRefund' in response_body:
+            self.__is_full_refund = response_body['isFullRefund']
+        if 'refundAmount' in response_body:
+            self.__refund_amount = Amount()
+            self.__refund_amount.parse_rsp_body(response_body['refundAmount'])
