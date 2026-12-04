@@ -49,7 +49,7 @@ class AlipayCreditNoteInquireDetailsResponse(AlipayResponse):
     @property
     def credit_note_id(self):
         """
-        The credit note ID. Maximum length: 64 characters. Note: See documentation for details.
+        Business ID. Returned when success. Maximum length: 64 characters.
         """
         return self.__credit_note_id
 
@@ -59,7 +59,7 @@ class AlipayCreditNoteInquireDetailsResponse(AlipayResponse):
     @property
     def credit_note_request_id(self):
         """
-        The credit note request id. Maximum length: 64 characters. Note: See documentation for details.
+        Echo of request idempotency key. Returned when success. Maximum length: 64 characters.
         """
         return self.__credit_note_request_id
 
@@ -69,7 +69,7 @@ class AlipayCreditNoteInquireDetailsResponse(AlipayResponse):
     @property
     def invoice_id(self):
         """
-        The invoice ID. Maximum length: 64 characters. Note: See documentation for details.
+        Invoice being adjusted. Returned when success. Maximum length: 64 characters.
         """
         return self.__invoice_id
 
@@ -79,7 +79,7 @@ class AlipayCreditNoteInquireDetailsResponse(AlipayResponse):
     @property
     def customer_id(self):
         """
-        The unique ID assigned by Antom to identify a customer. Maximum length: 64 characters. Note: See documentation for details.
+        Customer ID the credit note belongs to. Returned when success. Maximum length: 64 characters.
         """
         return self.__customer_id
 
@@ -89,7 +89,7 @@ class AlipayCreditNoteInquireDetailsResponse(AlipayResponse):
     @property
     def type(self):
         """
-        The type. Maximum length: 32 characters. Note: See documentation for details.
+        POST_PAYMENT / PRE_PAYMENT. Returned when success. Maximum length: 32 characters.
         """
         return self.__type
 
@@ -99,7 +99,7 @@ class AlipayCreditNoteInquireDetailsResponse(AlipayResponse):
     @property
     def status(self):
         """
-        The current status. Maximum length: 32 characters. Note: See documentation for details.
+        Current status (ISSUED, PROCESSING, REFUNDED, REFUND_FAILED, VOIDED). Returned when success. Maximum length: 32 characters.
         """
         return self.__status
 
@@ -129,7 +129,7 @@ class AlipayCreditNoteInquireDetailsResponse(AlipayResponse):
     @property
     def refund_status(self):
         """
-        The refund status. Maximum length: 32 characters. Note: See documentation for details.
+        Saved refund progress when available for refund-bearing POST_PAYMENT; may be absent before submission. PRE_PAYMENT uses NOT_APPLICABLE; note-only POST_PAYMENT has no progress. Maximum length: 32 characters.
         """
         return self.__refund_status
 
@@ -139,7 +139,7 @@ class AlipayCreditNoteInquireDetailsResponse(AlipayResponse):
     @property
     def refund_id(self):
         """
-        The refund id. Maximum length: 64 characters. Note: See documentation for details.
+        On success, returns the saved payment-system refund reference when available. Omitted before that, and for note-only POST_PAYMENT and PRE_PAYMENT. A reference alone does not prove refund success. Maximum length: 64 characters.
         """
         return self.__refund_id
 
@@ -149,7 +149,7 @@ class AlipayCreditNoteInquireDetailsResponse(AlipayResponse):
     @property
     def reason(self):
         """
-        The reason for the status change. Maximum length: 32 characters. Note: See documentation for details.
+        Structured reason code. Present when reason was provided in the credit note. Maximum length: 32 characters.
         """
         return self.__reason
 
@@ -159,7 +159,7 @@ class AlipayCreditNoteInquireDetailsResponse(AlipayResponse):
     @property
     def reason_description(self):
         """
-        The detailed description of the reason. Maximum length: 512 characters. Note: See documentation for details.
+        Free-text reason elaboration. Present when reasonDescription was provided. Maximum length: 512 characters.
         """
         return self.__reason_description
 
@@ -169,7 +169,7 @@ class AlipayCreditNoteInquireDetailsResponse(AlipayResponse):
     @property
     def refund_destination(self):
         """
-        The refund destination. Maximum length: 32 characters. Note: See documentation for details.
+        REFUND. Present when refundDestination was provided. Maximum length: 32 characters.
         """
         return self.__refund_destination
 
@@ -179,7 +179,7 @@ class AlipayCreditNoteInquireDetailsResponse(AlipayResponse):
     @property
     def effective_date(self):
         """
-        The effective date. Maximum length: 29 characters. Note: See documentation for details.
+        Effective date (ISO 8601 in UTC). Returned when success. Maximum length: 29 characters.
         """
         return self.__effective_date
 
@@ -189,7 +189,7 @@ class AlipayCreditNoteInquireDetailsResponse(AlipayResponse):
     @property
     def memo(self):
         """
-        The memo. Maximum length: 512 characters. Note: See documentation for details.
+        On success, returns the saved customer-facing PDF memo when supplied. Omitted otherwise. Maximum length: 512 characters.
         """
         return self.__memo
 
@@ -199,7 +199,7 @@ class AlipayCreditNoteInquireDetailsResponse(AlipayResponse):
     @property
     def items(self):
         """
-        The credit note items.
+        Array of up to 100 items. Returns [] when the inspected Detail path has no lines. Explicit null is outside the array schema.
         """
         return self.__items
 
@@ -209,7 +209,7 @@ class AlipayCreditNoteInquireDetailsResponse(AlipayResponse):
     @property
     def issued_at(self):
         """
-        The issued at. Maximum length: 29 characters. Note: See documentation for details.
+        ISO 8601 timestamp when credit note was issued. Returned when success. Maximum length: 29 characters.
         """
         return self.__issued_at
 
@@ -219,7 +219,7 @@ class AlipayCreditNoteInquireDetailsResponse(AlipayResponse):
     @property
     def refunded_at(self):
         """
-        The refunded at. Maximum length: 29 characters. Note: See documentation for details.
+        ISO 8601 timestamp when refund was confirmed. Present when status&#x3D;REFUNDED. Maximum length: 29 characters.
         """
         return self.__refunded_at
 
@@ -229,7 +229,7 @@ class AlipayCreditNoteInquireDetailsResponse(AlipayResponse):
     @property
     def voided_at(self):
         """
-        The voided at. Maximum length: 29 characters. Note: See documentation for details.
+        ISO 8601 timestamp when credit note was voided. Present when status&#x3D;VOIDED. Maximum length: 29 characters.
         """
         return self.__voided_at
 
@@ -239,7 +239,7 @@ class AlipayCreditNoteInquireDetailsResponse(AlipayResponse):
     @property
     def created_at(self):
         """
-        The created at. Maximum length: 29 characters. Note: See documentation for details.
+        ISO 8601 creation timestamp. Returned when success. Maximum length: 29 characters.
         """
         return self.__created_at
 
