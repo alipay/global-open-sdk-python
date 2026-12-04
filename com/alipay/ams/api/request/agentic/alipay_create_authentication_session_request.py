@@ -19,9 +19,10 @@ class AlipayCreateAuthenticationSessionRequest(AlipayRequest):
         self.__payment_method = None  # type: AgenticPaymentMethod
         self.__purchase_type = None  # type: str
         self.__mandate = None  # type: AgenticMandate
-        self.__country_code = None  # type: str
         self.__redirect_url = None  # type: str
         self.__env = None  # type: Env
+        self.__user_region = None  # type: str
+        self.__authentication_notification_url = None  # type: str
         
 
     @property
@@ -37,7 +38,7 @@ class AlipayCreateAuthenticationSessionRequest(AlipayRequest):
     @property
     def user_login_id(self):
         """
-        An opaque user identifier within the merchant scope. Do not include unnecessary personal information.
+        Email address of the user. Maximum length: 64 characters.
         """
         return self.__user_login_id
 
@@ -57,7 +58,7 @@ class AlipayCreateAuthenticationSessionRequest(AlipayRequest):
     @property
     def bind_on_authorize(self):
         """
-        Whether to bind a payment method during this authorization. true means authorize and bind; false or omission means authorize only (default false). When true, paymentMethod.paymentMethodId may be omitted and the page selects or collects the payment method.
+        Whether to bind a payment method during authorization. Only A+ payment methods support this option.
         """
         return self.__bind_on_authorize
 
@@ -77,7 +78,7 @@ class AlipayCreateAuthenticationSessionRequest(AlipayRequest):
     @property
     def purchase_type(self):
         """
-        Purchase mode: IMMEDIATE (in-session purchase) or AUTONOMOUS (delegated purchase). RECURRING is reserved and unsupported; it returns PARAM_ILLEGAL/F without creating a session. Supported values (case-sensitive): IMMEDIATE, AUTONOMOUS.
+        Purchase type: IMMEDIATE for an in-session transaction or AUTONOMOUS for a delegated purchase. Maximum length: 64 characters.
         """
         return self.__purchase_type
 
@@ -95,19 +96,9 @@ class AlipayCreateAuthenticationSessionRequest(AlipayRequest):
     def mandate(self, value):
         self.__mandate = value
     @property
-    def country_code(self):
-        """
-        Country or region code. Use an uppercase ISO 3166-1 alpha-2 two-letter code when provided.
-        """
-        return self.__country_code
-
-    @country_code.setter
-    def country_code(self, value):
-        self.__country_code = value
-    @property
     def redirect_url(self):
         """
-        URL to which the user is redirected after completing the session.
+        URL to redirect the user to after completing the session. Maximum length: 2048 characters.
         """
         return self.__redirect_url
 
@@ -124,6 +115,26 @@ class AlipayCreateAuthenticationSessionRequest(AlipayRequest):
     @env.setter
     def env(self, value):
         self.__env = value
+    @property
+    def user_region(self):
+        """
+        User country or region as an uppercase ISO 3166-1 alpha-2 two-letter code. Maximum length: 2 characters.
+        """
+        return self.__user_region
+
+    @user_region.setter
+    def user_region(self, value):
+        self.__user_region = value
+    @property
+    def authentication_notification_url(self):
+        """
+        HTTPS URL for authorization-result notifications. If omitted, obtain the result through inquireAuthentication. Maximum length: 2048 characters.
+        """
+        return self.__authentication_notification_url
+
+    @authentication_notification_url.setter
+    def authentication_notification_url(self, value):
+        self.__authentication_notification_url = value
 
 
     def to_ams_json(self): 
@@ -147,12 +158,14 @@ class AlipayCreateAuthenticationSessionRequest(AlipayRequest):
             params['purchaseType'] = self.purchase_type
         if hasattr(self, "mandate") and self.mandate is not None:
             params['mandate'] = self.mandate
-        if hasattr(self, "country_code") and self.country_code is not None:
-            params['countryCode'] = self.country_code
         if hasattr(self, "redirect_url") and self.redirect_url is not None:
             params['redirectUrl'] = self.redirect_url
         if hasattr(self, "env") and self.env is not None:
             params['env'] = self.env
+        if hasattr(self, "user_region") and self.user_region is not None:
+            params['userRegion'] = self.user_region
+        if hasattr(self, "authentication_notification_url") and self.authentication_notification_url is not None:
+            params['authenticationNotificationUrl'] = self.authentication_notification_url
         return params
 
 
@@ -176,10 +189,12 @@ class AlipayCreateAuthenticationSessionRequest(AlipayRequest):
         if 'mandate' in response_body:
             self.__mandate = AgenticMandate()
             self.__mandate.parse_rsp_body(response_body['mandate'])
-        if 'countryCode' in response_body:
-            self.__country_code = response_body['countryCode']
         if 'redirectUrl' in response_body:
             self.__redirect_url = response_body['redirectUrl']
         if 'env' in response_body:
             self.__env = Env()
             self.__env.parse_rsp_body(response_body['env'])
+        if 'userRegion' in response_body:
+            self.__user_region = response_body['userRegion']
+        if 'authenticationNotificationUrl' in response_body:
+            self.__authentication_notification_url = response_body['authenticationNotificationUrl']
