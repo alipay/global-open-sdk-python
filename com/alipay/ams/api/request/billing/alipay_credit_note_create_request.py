@@ -31,7 +31,7 @@ class AlipayCreditNoteCreateRequest(AlipayRequest):
     @property
     def credit_note_request_id(self):
         """
-        The credit note request id. Maximum length: 64 characters.
+        Merchant-unique key for one Create operation. For a retry, send the original key and complete original body. Use a new key only for a separate eligible credit after the original outcome is known. Maximum length: 64 characters.
         """
         return self.__credit_note_request_id
 
@@ -41,7 +41,7 @@ class AlipayCreditNoteCreateRequest(AlipayRequest):
     @property
     def invoice_id(self):
         """
-        The invoice ID. Maximum length: 64 characters.
+        ID of the eligible invoice owned by the merchant. Maximum length: 64 characters.
         """
         return self.__invoice_id
 
@@ -51,7 +51,7 @@ class AlipayCreditNoteCreateRequest(AlipayRequest):
     @property
     def type(self):
         """
-        The type. Maximum length: 32 characters. Note: See documentation for details.
+        PRE_PAYMENT for an open invoice or POST_PAYMENT for a paid invoice. Supply the type explicitly. Maximum length: 32 characters.
         """
         return self.__type
 
@@ -71,7 +71,7 @@ class AlipayCreditNoteCreateRequest(AlipayRequest):
     @property
     def items(self):
         """
-        The credit note items. Item-level quantity and itemAmount follow the conditional rules documented by CreditNoteCreateItem.
+        Send for an itemized credit. Omit or send an empty array for a flat credit with totalAmount.
         """
         return self.__items
 
@@ -91,7 +91,7 @@ class AlipayCreditNoteCreateRequest(AlipayRequest):
     @property
     def refund_destination(self):
         """
-        The refund destination. Maximum length: 32 characters. Note: See documentation for details.
+        REFUND selects an original-method POST_PAYMENT refund. Without refundAmount, use the resolved net. Omit for PRE_PAYMENT or an unused selector; null is outside v1. Maximum length: 32 characters.
         """
         return self.__refund_destination
 
@@ -101,7 +101,7 @@ class AlipayCreditNoteCreateRequest(AlipayRequest):
     @property
     def reason(self):
         """
-        The reason for the status change. Maximum length: 32 characters.
+        Send when a structured adjustment reason is known. Omit otherwise. Maximum length: 32 characters.
         """
         return self.__reason
 
@@ -111,7 +111,7 @@ class AlipayCreditNoteCreateRequest(AlipayRequest):
     @property
     def reason_description(self):
         """
-        The detailed description of the reason. Maximum length: 512 characters.
+        Send a short business explanation when needed. Omit otherwise. Maximum length: 512 characters.
         """
         return self.__reason_description
 
@@ -121,7 +121,7 @@ class AlipayCreditNoteCreateRequest(AlipayRequest):
     @property
     def memo(self):
         """
-        The memo. Maximum length: 512 characters.
+        Send when the customer-facing PDF needs a note. Omit otherwise. Explicit JSON null is outside the v1 schema. Maximum length: 512 characters.
         """
         return self.__memo
 
@@ -131,7 +131,7 @@ class AlipayCreditNoteCreateRequest(AlipayRequest):
     @property
     def email_type(self):
         """
-        The email type. Maximum length: 16 characters.
+        Set NONE to suppress customer email. Omission defaults to CREDIT_NOTE. Maximum length: 16 characters.
         """
         return self.__email_type
 
@@ -141,7 +141,7 @@ class AlipayCreditNoteCreateRequest(AlipayRequest):
     @property
     def language(self):
         """
-        The language. Maximum length: 10 characters. Note: See documentation for details.
+        Set a BCP 47 language tag to localize the email and PDF. Omission defaults to en. Maximum length: 10 characters.
         """
         return self.__language
 
@@ -151,7 +151,7 @@ class AlipayCreditNoteCreateRequest(AlipayRequest):
     @property
     def effective_date(self):
         """
-        The effective date. Maximum length: 29 characters. Note: See documentation for details.
+        Accounting date at UTC midnight, invoice finalization through today, at most 1,825 days back. Use invoice creation if finalization is absent; omission uses current UTC date. Maximum length: 29 characters.
         """
         return self.__effective_date
 
@@ -161,7 +161,7 @@ class AlipayCreditNoteCreateRequest(AlipayRequest):
     @property
     def metadata(self):
         """
-        Custom metadata for special use cases. Maximum length: 65535 characters. The value must be a valid JSON object string.
+        JSON-encoded merchant object, at most 65,535 characters. Blank means absent; reject malformed JSON, non-object values, or a less-than character in keys or string values. Maximum length: 65535 characters.
         """
         return self.__metadata
 
@@ -171,7 +171,7 @@ class AlipayCreditNoteCreateRequest(AlipayRequest):
     @property
     def credit_note_notify_url(self):
         """
-        The URL that receives credit note notifications. Maximum length: 2048 characters.
+        Send to override the configured notification URL for this note. The field is write-only. The merchant supplies a reachable URL. Maximum length: 2048 characters.
         """
         return self.__credit_note_notify_url
 

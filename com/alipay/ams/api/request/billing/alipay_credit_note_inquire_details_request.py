@@ -14,7 +14,7 @@ class AlipayCreditNoteInquireDetailsRequest(AlipayRequest):
     @property
     def credit_note_id(self):
         """
-        The credit note ID. Maximum length: 64 characters.
+        Opaque credit note business ID from Create or Inquiry List. Pass unchanged; nonblank, at most 64 characters. Do not enforce a prefix or alphanumeric-only pattern.
         """
         return self.__credit_note_id
 

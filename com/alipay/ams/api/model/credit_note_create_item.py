@@ -19,7 +19,7 @@ class CreditNoteCreateItem:
     @property
     def type(self):
         """
-        The credit note item type. Valid values are INVOICE_LINE_ITEM and CUSTOM_LINE_ITEM. Maximum length: 32 characters.
+        INVOICE_LINE_ITEM or CUSTOM_LINE_ITEM for each provided line. Maximum length: 32 characters.
         """
         return self.__type
 
@@ -29,7 +29,7 @@ class CreditNoteCreateItem:
     @property
     def invoice_item_id(self):
         """
-        The invoice item ID. Required when type is INVOICE_LINE_ITEM. Maximum length: 64 characters.
+        Required for an invoice-linked line. Use an item on the specified invoice. Maximum length: 64 characters.
         """
         return self.__invoice_item_id
 
@@ -39,7 +39,7 @@ class CreditNoteCreateItem:
     @property
     def description(self):
         """
-        The custom line item description. Required when type is CUSTOM_LINE_ITEM. Maximum length: 256 characters.
+        Supply a nonempty business description for a custom line. Omit an unset optional description for an invoice line. Explicit JSON null is outside the v1 schema. Maximum length: 256 characters.
         """
         return self.__description
 
@@ -49,7 +49,7 @@ class CreditNoteCreateItem:
     @property
     def quantity(self):
         """
-        The quantity to credit. For an INVOICE_LINE_ITEM, provide either quantity or itemAmount, but not both.
+        Whole quantity 1–999. Invoice quantity mode requires it and uses the remaining eligible quantity. Custom unit pricing defaults to 1. Omit it in amount mode.
         """
         return self.__quantity
 

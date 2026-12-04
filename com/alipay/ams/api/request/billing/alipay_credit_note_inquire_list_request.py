@@ -24,7 +24,7 @@ class AlipayCreditNoteInquireListRequest(AlipayRequest):
     @property
     def invoice_id(self):
         """
-        The invoice ID. Maximum length: 64 characters.
+        Send to limit the query to one invoice. Omit for the merchant-wide query. Maximum length: 64 characters.
         """
         return self.__invoice_id
 
@@ -34,7 +34,7 @@ class AlipayCreditNoteInquireListRequest(AlipayRequest):
     @property
     def customer_id(self):
         """
-        The unique ID assigned by Antom to identify a customer. Maximum length: 64 characters.
+        Send to filter by customer. Omit to include all customers in the merchant scope. Maximum length: 64 characters.
         """
         return self.__customer_id
 
@@ -44,7 +44,7 @@ class AlipayCreditNoteInquireListRequest(AlipayRequest):
     @property
     def status(self):
         """
-        The current status. Maximum length: 128 characters.
+        Send a comma-separated list to filter by saved status. Omit for all statuses. Maximum length: 128 characters.
         """
         return self.__status
 
@@ -54,7 +54,7 @@ class AlipayCreditNoteInquireListRequest(AlipayRequest):
     @property
     def type(self):
         """
-        The type. Maximum length: 32 characters.
+        Send PRE_PAYMENT or POST_PAYMENT to filter by type. Omit for both. Maximum length: 32 characters.
         """
         return self.__type
 
@@ -64,7 +64,7 @@ class AlipayCreditNoteInquireListRequest(AlipayRequest):
     @property
     def reason(self):
         """
-        The reason for the status change. Maximum length: 32 characters.
+        Send to limit the results to one credit reason. Omit for all reasons. Maximum length: 32 characters.
         """
         return self.__reason
 
@@ -74,7 +74,7 @@ class AlipayCreditNoteInquireListRequest(AlipayRequest):
     @property
     def start_date(self):
         """
-        The start date. Maximum length: 29 characters.
+        Send an inclusive lower bound on creation time in ISO 8601 UTC. A date-only value starts at UTC midnight. Omit for no lower bound. Maximum length: 29 characters.
         """
         return self.__start_date
 
@@ -84,7 +84,7 @@ class AlipayCreditNoteInquireListRequest(AlipayRequest):
     @property
     def end_date(self):
         """
-        The end date. Maximum length: 29 characters.
+        Send an inclusive upper bound on creation time in ISO 8601 UTC. A date-only value starts at UTC midnight. Omit for no upper bound. The end must be on or after the start. Maximum length: 29 characters.
         """
         return self.__end_date
 
@@ -94,7 +94,7 @@ class AlipayCreditNoteInquireListRequest(AlipayRequest):
     @property
     def starting_after(self):
         """
-        The starting after. Maximum length: 64 characters. Note: See documentation for details.
+        Return results after the cursor in the List response order. Use the last creditNoteId from the current page. Omit when using endingBefore. Maximum length: 64 characters.
         """
         return self.__starting_after
 
@@ -104,7 +104,7 @@ class AlipayCreditNoteInquireListRequest(AlipayRequest):
     @property
     def ending_before(self):
         """
-        The ending before. Maximum length: 64 characters. Note: See documentation for details.
+        Return results before the cursor in the List response order. Use the first creditNoteId from the current page. Omit when using startingAfter. Maximum length: 64 characters.
         """
         return self.__ending_before
 
@@ -114,7 +114,7 @@ class AlipayCreditNoteInquireListRequest(AlipayRequest):
     @property
     def limit(self):
         """
-        The limit.
+        Set the page size from 1 to 100. The maximum is 100 and the default is 20.
         """
         return self.__limit
 
@@ -124,7 +124,7 @@ class AlipayCreditNoteInquireListRequest(AlipayRequest):
     @property
     def include_total(self):
         """
-        The include total.
+        Set true to request the top-level totalCount when available. If false or omitted, totalCount is omitted.
         """
         return self.__include_total
 
