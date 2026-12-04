@@ -26,7 +26,7 @@ class CreditNoteSummary:
     @property
     def credit_note_id(self):
         """
-        The credit note ID. Maximum length: 64 characters.
+        Credit note ID. Pass this ID back unchanged when using it as a List cursor. Maximum length: 64 characters.
         """
         return self.__credit_note_id
 
@@ -36,7 +36,7 @@ class CreditNoteSummary:
     @property
     def customer_id(self):
         """
-        The unique ID assigned by Antom to identify a customer. Maximum length: 64 characters.
+        Customer ID. Maximum length: 64 characters.
         """
         return self.__customer_id
 
@@ -46,7 +46,7 @@ class CreditNoteSummary:
     @property
     def invoice_id(self):
         """
-        The invoice ID. Maximum length: 64 characters.
+        Invoice ID. Maximum length: 64 characters.
         """
         return self.__invoice_id
 
@@ -56,7 +56,7 @@ class CreditNoteSummary:
     @property
     def type(self):
         """
-        The type. Maximum length: 32 characters.
+        PRE_PAYMENT or POST_PAYMENT. Maximum length: 32 characters.
         """
         return self.__type
 
@@ -66,7 +66,7 @@ class CreditNoteSummary:
     @property
     def status(self):
         """
-        The current status. Maximum length: 32 characters.
+        Current note state. Maximum length: 32 characters.
         """
         return self.__status
 
@@ -96,7 +96,7 @@ class CreditNoteSummary:
     @property
     def reason(self):
         """
-        The reason for the status change. Maximum length: 32 characters.
+        Returned when a reason is saved. Maximum length: 32 characters.
         """
         return self.__reason
 
@@ -106,7 +106,7 @@ class CreditNoteSummary:
     @property
     def effective_date(self):
         """
-        The effective date. Maximum length: 29 characters.
+        Effective date in UTC. Maximum length: 29 characters.
         """
         return self.__effective_date
 
@@ -116,7 +116,7 @@ class CreditNoteSummary:
     @property
     def refund_status(self):
         """
-        The refund status. Maximum length: 32 characters. Note: See documentation for details.
+        Returned when refund progress exists. PRE_PAYMENT uses NOT_APPLICABLE where represented. Maximum length: 32 characters.
         """
         return self.__refund_status
 
@@ -126,7 +126,7 @@ class CreditNoteSummary:
     @property
     def voided_at(self):
         """
-        The voided at. Maximum length: 29 characters.
+        Returned when the note was voided. Maximum length: 29 characters.
         """
         return self.__voided_at
 
@@ -136,7 +136,7 @@ class CreditNoteSummary:
     @property
     def refunded_at(self):
         """
-        The refunded at. Maximum length: 29 characters.
+        Returned when the refund succeeded. Maximum length: 29 characters.
         """
         return self.__refunded_at
 
@@ -146,7 +146,7 @@ class CreditNoteSummary:
     @property
     def created_at(self):
         """
-        The created at. Maximum length: 29 characters.
+        Creation timestamp in UTC. Maximum length: 29 characters.
         """
         return self.__created_at
 

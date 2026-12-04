@@ -30,7 +30,7 @@ class AlipayCreditNoteInquireListResponse(AlipayResponse):
     @property
     def has_more(self):
         """
-        The has more.
+        On success, true when another matching note exists beyond the current page in the requested direction. False when that direction is exhausted. Read the result envelope on failure or unknown outcome.
         """
         return self.__has_more
 
@@ -40,7 +40,7 @@ class AlipayCreditNoteInquireListResponse(AlipayResponse):
     @property
     def total_count(self):
         """
-        The total number of records. Note: See documentation for details.
+        Matching count when includeTotal&#x3D;true and available; may be omitted on an empty merchant-wide page. Wire int64, supported 0–2147483647.
         """
         return self.__total_count
 
@@ -50,7 +50,7 @@ class AlipayCreditNoteInquireListResponse(AlipayResponse):
     @property
     def list(self):
         """
-        The list. Note: See documentation for details.
+        Returned on S. An empty or out-of-range page returns an empty array.
         """
         return self.__list
 

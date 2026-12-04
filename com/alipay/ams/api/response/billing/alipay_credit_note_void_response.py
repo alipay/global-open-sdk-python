@@ -29,7 +29,7 @@ class AlipayCreditNoteVoidResponse(AlipayResponse):
     @property
     def credit_note_id(self):
         """
-        The credit note ID. Maximum length: 64 characters. Note: See documentation for details.
+        Business ID of voided credit note. Returned when success. Maximum length: 64 characters.
         """
         return self.__credit_note_id
 
@@ -39,7 +39,7 @@ class AlipayCreditNoteVoidResponse(AlipayResponse):
     @property
     def status(self):
         """
-        The current status. Maximum length: 32 characters. Note: See documentation for details.
+        VOIDED — terminal cancelled state. Returned when success. Maximum length: 32 characters.
         """
         return self.__status
 
@@ -49,7 +49,7 @@ class AlipayCreditNoteVoidResponse(AlipayResponse):
     @property
     def voided_at(self):
         """
-        The voided at. Maximum length: 29 characters. Note: See documentation for details.
+        ISO 8601 timestamp with timezone offset. Returned when success. Maximum length: 29 characters.
         """
         return self.__voided_at
 
