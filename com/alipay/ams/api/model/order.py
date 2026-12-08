@@ -19,7 +19,7 @@ from com.alipay.ams.api.model.amount import Amount
 class Order:
     def __init__(self):
         
-        self.__send_receipt = None  # type: bool
+        self.__send_receipt = None  # type: bool, none_type
         self.__reference_order_id = None  # type: str
         self.__order_description = None  # type: str
         self.__order_amount = None  # type: Amount
@@ -45,7 +45,7 @@ class Order:
     @property
     def send_receipt(self):
         """
-        For createPaymentSession, false suppresses automatic receipt email only. True, null or omission retain the existing eligible post-payment email rules. Does not suppress receipt PDF creation or guarantee email delivery. Omit in APIs that do not document support.
+        For createPaymentSession, JSON boolean false suppresses automatic receipt email only; quoted strings are invalid. True, null, or omission retains existing email rules and recipient requirements. Payment and PDF creation are unchanged. Supply only in the enabled merchant, site, and environment. Omit in APIs that do not document support.
         """
         return self.__send_receipt
 
