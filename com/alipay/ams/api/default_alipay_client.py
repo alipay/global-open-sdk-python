@@ -3,6 +3,8 @@
 
 import json
 
+from com.alipay.ams.api.pay_declaration_serializer import serialize_request
+
 from com.alipay.ams.api._version import USER_AGENT
 from com.alipay.ams.api.tools.signature_tool import *
 from com.alipay.ams.api.tools.date_tools import *
@@ -160,7 +162,7 @@ class DefaultAlipayClient(object):
         self.adjust_sandbox_url(request)
         path = request.path
         req_time = get_cur_iso8601_time()
-        req_body = request.to_ams_json()
+        req_body = serialize_request(request)
 
         sign_value = self.__gen_sign(http_method, path, client_id, req_time, req_body)
 
@@ -232,7 +234,7 @@ class DefaultAlipayClient(object):
         self.adjust_sandbox_url(request)
         path = request.path
         req_time = get_cur_iso8601_time()
-        req_body = request.to_ams_json()
+        req_body = serialize_request(request)
 
         sign_value = self.__gen_sign(http_method, path, client_id, req_time, req_body)
 

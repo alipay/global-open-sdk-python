@@ -34,7 +34,7 @@ class Order:
         self.__transit = None  # type: Transit
         self.__lodging = None  # type: Lodging
         self.__gaming = None  # type: Gaming
-        self.__need_declaration = None  # type: bool
+        self.__need_declaration = None  # type: bool, none_type
         self.__declaration = None  # type: Declaration
         self.__order_type = None  # type: str
         self.__tax_calculation_id = None  # type: str

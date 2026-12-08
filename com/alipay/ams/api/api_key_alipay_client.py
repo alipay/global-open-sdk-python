@@ -1,5 +1,7 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
+from com.alipay.ams.api.pay_declaration_serializer import serialize_request
+
 from com.alipay.ams.api._version import USER_AGENT
 from com.alipay.ams.api.api_key_auth import ApiKeyAuth, add_extra_headers
 from com.alipay.ams.api.exception.exception import AlipayApiException
@@ -45,7 +47,7 @@ class ApiKeyAlipayClient(object):
             return do_post(
                 self.__auth.gateway_url + path,
                 headers,
-                request.to_ams_json(),
+                serialize_request(request),
                 self.__timeout,
             )
         except Exception as exc:

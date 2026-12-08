@@ -3,6 +3,8 @@
 
 import json
 
+from com.alipay.ams.api.pay_declaration_serializer import serialize_request
+
 from com.alipay.ams.api.exception.exception import AlipayApiException
 from com.alipay.ams.api.net.http2_json_transport import post_http2_json
 
@@ -12,7 +14,7 @@ _SESSION_HEADER = "X-Session-Id"
 
 def execute_session_http2(gateway_url, request, extra_headers):
     session_id = _validate_and_get_session_id(extra_headers)
-    request_body = request.to_ams_json()
+    request_body = serialize_request(request)
     response_body = post_http2_json(
         gateway_url, request.path, session_id, request_body
     )
