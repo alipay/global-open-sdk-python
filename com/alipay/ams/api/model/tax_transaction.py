@@ -82,7 +82,7 @@ class TaxTransaction:
     @property
     def tax_date(self):
         """
-        The tax date. Maximum length: 32 characters.
+        The tax date. For Tax Only TRANSACTION rows, this is the original calculation time. For REVERSAL rows, this is tax reversal creation time and may differ from refundedTime. Maximum length: 32 characters.
         """
         return self.__tax_date
 
@@ -92,7 +92,7 @@ class TaxTransaction:
     @property
     def posted_at(self):
         """
-        The time when the tax transaction was posted. Maximum length: 32 characters. Note: See documentation for details.
+        For Tax Only transactions, postedAt is the ISO 8601 timestamp of the last update to the transaction mapping. It is returned only when status is RECORDED. The confirmation receipt&#39;s confirmedTime records when Antom created the successful receipt and can differ from postedAt.
         """
         return self.__posted_at
 
