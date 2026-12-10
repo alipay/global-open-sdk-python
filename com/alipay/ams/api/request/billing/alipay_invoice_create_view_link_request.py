@@ -10,7 +10,8 @@ class AlipayInvoiceCreateViewLinkRequest(AlipayRequest):
 
         self.__invoice_id = None  # type: str
         self.__invoice_request_id = None  # type: str
-        self.__link_expiry_days = None  # type: int
+        self.__payment_id = None  # type: str
+        self.__link_expiry_minutes = None  # type: int, none_type
         
 
     @property
@@ -34,15 +35,25 @@ class AlipayInvoiceCreateViewLinkRequest(AlipayRequest):
     def invoice_request_id(self, value):
         self.__invoice_request_id = value
     @property
-    def link_expiry_days(self):
+    def payment_id(self):
         """
-        Number of days until the link expires. Defaults to 7 days if not provided. Cannot be zero or negative. Range: 1-365. Can be null (defaults to 7).
+        The Antom payment ID for invoice lookup, up to 64 characters. Use it alone, without invoiceId or invoiceRequestId. Omission retains the existing invoice lookup rules.
         """
-        return self.__link_expiry_days
+        return self.__payment_id
 
-    @link_expiry_days.setter
-    def link_expiry_days(self, value):
-        self.__link_expiry_days = value
+    @payment_id.setter
+    def payment_id(self, value):
+        self.__payment_id = value
+    @property
+    def link_expiry_minutes(self):
+        """
+        Maximum link lifetime from generation, in minutes (1-1440). Omission or JSON null uses 1440 minutes. Invoice expiry can shorten it; expiresAt reports the actual cutoff.
+        """
+        return self.__link_expiry_minutes
+
+    @link_expiry_minutes.setter
+    def link_expiry_minutes(self, value):
+        self.__link_expiry_minutes = value
 
 
     def to_ams_json(self): 
@@ -56,8 +67,10 @@ class AlipayInvoiceCreateViewLinkRequest(AlipayRequest):
             params['invoiceId'] = self.invoice_id
         if hasattr(self, "invoice_request_id") and self.invoice_request_id is not None:
             params['invoiceRequestId'] = self.invoice_request_id
-        if hasattr(self, "link_expiry_days") and self.link_expiry_days is not None:
-            params['linkExpiryDays'] = self.link_expiry_days
+        if hasattr(self, "payment_id") and self.payment_id is not None:
+            params['paymentId'] = self.payment_id
+        if hasattr(self, "link_expiry_minutes") and self.link_expiry_minutes is not None:
+            params['linkExpiryMinutes'] = self.link_expiry_minutes
         return params
 
 
@@ -68,5 +81,7 @@ class AlipayInvoiceCreateViewLinkRequest(AlipayRequest):
             self.__invoice_id = response_body['invoiceId']
         if 'invoiceRequestId' in response_body:
             self.__invoice_request_id = response_body['invoiceRequestId']
-        if 'linkExpiryDays' in response_body:
-            self.__link_expiry_days = response_body['linkExpiryDays']
+        if 'paymentId' in response_body:
+            self.__payment_id = response_body['paymentId']
+        if 'linkExpiryMinutes' in response_body:
+            self.__link_expiry_minutes = response_body['linkExpiryMinutes']
