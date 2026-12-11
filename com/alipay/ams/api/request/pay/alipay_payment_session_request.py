@@ -21,6 +21,7 @@ from com.alipay.ams.api.model.available_payment_method import AvailablePaymentMe
 from com.alipay.ams.api.model.billing_subscription import BillingSubscription
 from com.alipay.ams.api.model.automatic_tax import AutomaticTax
 from com.alipay.ams.api.model.payment_session_invoice_creation import PaymentSessionInvoiceCreation
+from com.alipay.ams.api.model.merchant_subscription_info import MerchantSubscriptionInfo
 
 
 
@@ -66,6 +67,7 @@ class AlipayPaymentSessionRequest(AlipayRequest):
         self.__subscription = None  # type: BillingSubscription
         self.__automatic_tax = None  # type: AutomaticTax
         self.__invoice_creation = None  # type: PaymentSessionInvoiceCreation
+        self.__merchant_subscription_info = None  # type: MerchantSubscriptionInfo
         
 
     @property
@@ -428,6 +430,16 @@ class AlipayPaymentSessionRequest(AlipayRequest):
     @invoice_creation.setter
     def invoice_creation(self, value):
         self.__invoice_creation = value
+    @property
+    def merchant_subscription_info(self):
+        """Gets the merchant_subscription_info of this AlipayPaymentSessionRequest.
+        
+        """
+        return self.__merchant_subscription_info
+
+    @merchant_subscription_info.setter
+    def merchant_subscription_info(self, value):
+        self.__merchant_subscription_info = value
 
 
     def to_ams_json(self): 
@@ -509,6 +521,8 @@ class AlipayPaymentSessionRequest(AlipayRequest):
             params['automaticTax'] = self.automatic_tax
         if hasattr(self, "invoice_creation") and self.invoice_creation is not None:
             params['invoiceCreation'] = self.invoice_creation
+        if hasattr(self, "merchant_subscription_info") and self.merchant_subscription_info is not None:
+            params['merchantSubscriptionInfo'] = self.merchant_subscription_info
         return params
 
 
@@ -612,3 +626,6 @@ class AlipayPaymentSessionRequest(AlipayRequest):
         if 'invoiceCreation' in response_body:
             self.__invoice_creation = PaymentSessionInvoiceCreation()
             self.__invoice_creation.parse_rsp_body(response_body['invoiceCreation'])
+        if 'merchantSubscriptionInfo' in response_body:
+            self.__merchant_subscription_info = MerchantSubscriptionInfo()
+            self.__merchant_subscription_info.parse_rsp_body(response_body['merchantSubscriptionInfo'])
