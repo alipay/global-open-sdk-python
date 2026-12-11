@@ -17,6 +17,7 @@ from com.alipay.ams.api.model.payment_method import PaymentMethod
 from com.alipay.ams.api.model.merchant import Merchant
 from com.alipay.ams.api.model.payment_verification_data import PaymentVerificationData
 from com.alipay.ams.api.model.pay_invoice_creation import PayInvoiceCreation
+from com.alipay.ams.api.model.merchant_subscription_info import MerchantSubscriptionInfo
 
 
 
@@ -58,6 +59,7 @@ class AlipayPayRequest(AlipayRequest):
         self.__subscription_id = None  # type: str
         self.__locale = None  # type: str
         self.__invoice_creation = None  # type: PayInvoiceCreation
+        self.__merchant_subscription_info = None  # type: MerchantSubscriptionInfo
         
 
     @property
@@ -380,6 +382,16 @@ class AlipayPayRequest(AlipayRequest):
     @invoice_creation.setter
     def invoice_creation(self, value):
         self.__invoice_creation = value
+    @property
+    def merchant_subscription_info(self):
+        """Gets the merchant_subscription_info of this AlipayPayRequest.
+        
+        """
+        return self.__merchant_subscription_info
+
+    @merchant_subscription_info.setter
+    def merchant_subscription_info(self, value):
+        self.__merchant_subscription_info = value
 
 
     def to_ams_json(self): 
@@ -453,6 +465,8 @@ class AlipayPayRequest(AlipayRequest):
             params['locale'] = self.locale
         if hasattr(self, "invoice_creation") and self.invoice_creation is not None:
             params['invoiceCreation'] = self.invoice_creation
+        if hasattr(self, "merchant_subscription_info") and self.merchant_subscription_info is not None:
+            params['merchantSubscriptionInfo'] = self.merchant_subscription_info
         return params
 
 
@@ -541,3 +555,6 @@ class AlipayPayRequest(AlipayRequest):
         if 'invoiceCreation' in response_body:
             self.__invoice_creation = PayInvoiceCreation()
             self.__invoice_creation.parse_rsp_body(response_body['invoiceCreation'])
+        if 'merchantSubscriptionInfo' in response_body:
+            self.__merchant_subscription_info = MerchantSubscriptionInfo()
+            self.__merchant_subscription_info.parse_rsp_body(response_body['merchantSubscriptionInfo'])
