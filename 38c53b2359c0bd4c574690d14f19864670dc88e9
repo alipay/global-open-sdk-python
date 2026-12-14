@@ -1,0 +1,27 @@
+com/alipay/ams/api/model/merchant_subscription_info.py
+  s_1a2e2f85281c70::t_a9e916f2c6ac12 1-39
+com/alipay/ams/api/request/billing/alipay_invoice_create_view_link_request.py
+  s_1a2e2f85281c70::t_642e54eefcb468 13-14,38,40,42,44-56,70-73,84-87
+com/alipay/ams/api/request/pay/alipay_pay_request.py
+  s_1a2e2f85281c70::t_616cc7add6b45c 20,62,385-394,468-469,558-560
+com/alipay/ams/api/request/pay/alipay_payment_session_request.py
+  s_1a2e2f85281c70::t_9fa1a0bae34c5c 24,70,433-442,524-525,629-631
+com/alipay/ams/api/response/billing/alipay_invoice_create_view_link_response.py
+  s_1a2e2f85281c70::t_788a87460e9455 52
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "38c53b2359c0bd4c574690d14f19864670dc88e9",
+  "prompts": {},
+  "sessions": {
+    "s_1a2e2f85281c70": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a25f46-d04c-7ee1-a66f-8a2277c1dfa7",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "什宜 <youhang.you@antgroup.com>"
+    }
+  }
+}
