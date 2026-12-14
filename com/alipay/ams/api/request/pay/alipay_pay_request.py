@@ -18,6 +18,7 @@ from com.alipay.ams.api.model.merchant import Merchant
 from com.alipay.ams.api.model.payment_verification_data import PaymentVerificationData
 from com.alipay.ams.api.model.pay_invoice_creation import PayInvoiceCreation
 from com.alipay.ams.api.model.merchant_subscription_info import MerchantSubscriptionInfo
+from com.alipay.ams.api.model.inline_pay_subscription import InlinePaySubscription
 
 
 
@@ -60,6 +61,7 @@ class AlipayPayRequest(AlipayRequest):
         self.__locale = None  # type: str
         self.__invoice_creation = None  # type: PayInvoiceCreation
         self.__merchant_subscription_info = None  # type: MerchantSubscriptionInfo
+        self.__subscription = None  # type: InlinePaySubscription
         
 
     @property
@@ -392,6 +394,16 @@ class AlipayPayRequest(AlipayRequest):
     @merchant_subscription_info.setter
     def merchant_subscription_info(self, value):
         self.__merchant_subscription_info = value
+    @property
+    def subscription(self):
+        """Gets the subscription of this AlipayPayRequest.
+        
+        """
+        return self.__subscription
+
+    @subscription.setter
+    def subscription(self, value):
+        self.__subscription = value
 
 
     def to_ams_json(self): 
@@ -467,6 +479,8 @@ class AlipayPayRequest(AlipayRequest):
             params['invoiceCreation'] = self.invoice_creation
         if hasattr(self, "merchant_subscription_info") and self.merchant_subscription_info is not None:
             params['merchantSubscriptionInfo'] = self.merchant_subscription_info
+        if hasattr(self, "subscription") and self.subscription is not None:
+            params['subscription'] = self.subscription
         return params
 
 
@@ -558,3 +572,6 @@ class AlipayPayRequest(AlipayRequest):
         if 'merchantSubscriptionInfo' in response_body:
             self.__merchant_subscription_info = MerchantSubscriptionInfo()
             self.__merchant_subscription_info.parse_rsp_body(response_body['merchantSubscriptionInfo'])
+        if 'subscription' in response_body:
+            self.__subscription = InlinePaySubscription()
+            self.__subscription.parse_rsp_body(response_body['subscription'])

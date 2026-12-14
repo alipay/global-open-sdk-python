@@ -14,6 +14,7 @@ from com.alipay.ams.api.model.quote import Quote
 from com.alipay.ams.api.model.payment_result_info import PaymentResultInfo
 from com.alipay.ams.api.model.acquirer_info import AcquirerInfo
 from com.alipay.ams.api.model.promotion_result import PromotionResult
+from com.alipay.ams.api.model.inline_created_subscription import InlineCreatedSubscription
 
 
 
@@ -55,6 +56,8 @@ class AlipayPayResponse(AlipayResponse):
         self.__status = None  # type: str
         self.__current_period_start = None  # type: str
         self.__current_period_end = None  # type: str
+        self.__subscription = None  # type: InlineCreatedSubscription
+        self.__payment_status = None  # type: str
         self.parse_rsp_body(rsp_body) 
 
 
@@ -378,6 +381,26 @@ class AlipayPayResponse(AlipayResponse):
     @current_period_end.setter
     def current_period_end(self, value):
         self.__current_period_end = value
+    @property
+    def subscription(self):
+        """Gets the subscription of this AlipayPayResponse.
+        
+        """
+        return self.__subscription
+
+    @subscription.setter
+    def subscription(self, value):
+        self.__subscription = value
+    @property
+    def payment_status(self):
+        """
+        Payment status for this payment attempt, distinct from the subscription creation status. Preserve unknown values.
+        """
+        return self.__payment_status
+
+    @payment_status.setter
+    def payment_status(self, value):
+        self.__payment_status = value
 
 
     
@@ -448,6 +471,10 @@ class AlipayPayResponse(AlipayResponse):
             params['currentPeriodStart'] = self.current_period_start
         if hasattr(self, "current_period_end") and self.current_period_end is not None:
             params['currentPeriodEnd'] = self.current_period_end
+        if hasattr(self, "subscription") and self.subscription is not None:
+            params['subscription'] = self.subscription
+        if hasattr(self, "payment_status") and self.payment_status is not None:
+            params['paymentStatus'] = self.payment_status
         return params
 
 
@@ -535,3 +562,8 @@ class AlipayPayResponse(AlipayResponse):
             self.__current_period_start = response_body['currentPeriodStart']
         if 'currentPeriodEnd' in response_body:
             self.__current_period_end = response_body['currentPeriodEnd']
+        if 'subscription' in response_body:
+            self.__subscription = InlineCreatedSubscription()
+            self.__subscription.parse_rsp_body(response_body['subscription'])
+        if 'paymentStatus' in response_body:
+            self.__payment_status = response_body['paymentStatus']
