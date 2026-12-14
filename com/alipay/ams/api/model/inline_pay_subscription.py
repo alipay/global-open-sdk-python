@@ -13,7 +13,7 @@ class InlinePaySubscription:
         
         self.__customer_id = None  # type: str, none_type
         self.__customer_email = None  # type: str, none_type
-        self.__price_items = None  # type: [InlineSubscriptionPriceItem], none_type
+        self.__price_items = None  # type: [InlineSubscriptionPriceItem]
         self.__trial_settings = None  # type: InlineSubscriptionTrialSettings
         self.__payment_behavior = None  # type: str, none_type
         self.__collection_method = None  # type: str, none_type
