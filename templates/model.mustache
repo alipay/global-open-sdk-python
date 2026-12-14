@@ -6,7 +6,7 @@
 {{^isEnum}}
 import json
 {{#vars}}
-{{#lambdas.PyImport}}{{name}}   {{dataType}} {{classname}}
+{{#lambdas.PyImport}}{{name}}   {{#isArray}}{{#items.isModel}}[{{items.complexType}}]{{/items.isModel}}{{^items.isModel}}{{dataType}}{{/items.isModel}}{{/isArray}}{{^isArray}}{{dataType}}{{/isArray}} {{classname}}
 {{/lambdas.PyImport}}
 {{/vars}}
 
