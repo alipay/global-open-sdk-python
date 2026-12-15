@@ -8,6 +8,7 @@ class TransactionStatusType(Enum):
     PROCESSING = "PROCESSING"
     CANCELLED = "CANCELLED"
     PENDING = "PENDING"
+    AUTHED_EXPIRED = "AUTHED_EXPIRED"
 
     def to_ams_dict(self) -> str:
         return {
@@ -16,6 +17,7 @@ class TransactionStatusType(Enum):
             "PROCESSING": "PROCESSING",
             "CANCELLED": "CANCELLED",
             "PENDING": "PENDING",
+            "AUTHED_EXPIRED": "AUTHED_EXPIRED",
         }[self.name]
 
     @staticmethod
@@ -33,6 +35,8 @@ class TransactionStatusType(Enum):
             return TransactionStatusType.CANCELLED
         if TransactionStatusType.PENDING.value == value:
             return TransactionStatusType.PENDING
+        if TransactionStatusType.AUTHED_EXPIRED.value == value:
+            return TransactionStatusType.AUTHED_EXPIRED
         for member in TransactionStatusType:
             if member.to_ams_dict() == value:
                 return member

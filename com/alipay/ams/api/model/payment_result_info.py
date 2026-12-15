@@ -46,7 +46,7 @@ class PaymentResultInfo:
     @property
     def fingerprint(self):
         """
-        Uniquely identifies a card number and can be used to determine whether different customers are using the same card number. Maximum length: 256 characters.
+        Stable card fingerprint: 64 lowercase hexadecimal characters for the same card and merchant. Returned on success when card details are available; otherwise omitted, never null.
         """
         return self.__fingerprint
 
@@ -56,7 +56,7 @@ class PaymentResultInfo:
     @property
     def issuer_name(self):
         """
-        The name of the card issuer bank
+        Card issuer name. Returned for successful card payments; other states do not guarantee this field.
         """
         return self.__issuer_name
 
@@ -116,7 +116,7 @@ class PaymentResultInfo:
     @property
     def card_brand(self):
         """
-        The card brand, which can be used to display to the user
+        Card brand. Returned for successful card payments; other states do not guarantee this field.
         """
         return self.__card_brand
 
@@ -136,7 +136,7 @@ class PaymentResultInfo:
     @property
     def issuing_country(self):
         """
-        The issuing country of the card
+        Two-letter issuing country code. Returned for successful card payments; other states do not guarantee this field.
         """
         return self.__issuing_country
 
