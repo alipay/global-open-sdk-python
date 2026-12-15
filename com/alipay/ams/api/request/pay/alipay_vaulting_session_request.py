@@ -15,6 +15,7 @@ class AlipayVaultingSessionRequest(AlipayRequest):
         self.__merchant_region = None  # type: str
         self.__is3_ds_authentication = None  # type: bool
         self.__payment_method_meta_data = None  # type: {str: (bool, date, datetime, dict, float, int, list, str, none_type)}
+        self.__product_scene = None  # type: str
         
 
     @property
@@ -87,6 +88,16 @@ class AlipayVaultingSessionRequest(AlipayRequest):
     @payment_method_meta_data.setter
     def payment_method_meta_data(self, value):
         self.__payment_method_meta_data = value
+    @property
+    def product_scene(self):
+        """
+        Vaulting scene: CHECKOUT_VAULT returns normalUrl; ELEMENT_VAULT returns vaultingSessionData for the client SDK. The SDK does not supply a default.
+        """
+        return self.__product_scene
+
+    @product_scene.setter
+    def product_scene(self, value):
+        self.__product_scene = value
 
 
     def to_ams_json(self): 
@@ -110,6 +121,8 @@ class AlipayVaultingSessionRequest(AlipayRequest):
             params['is3DSAuthentication'] = self.is3_ds_authentication
         if hasattr(self, "payment_method_meta_data") and self.payment_method_meta_data is not None:
             params['paymentMethodMetaData'] = self.payment_method_meta_data
+        if hasattr(self, "product_scene") and self.product_scene is not None:
+            params['productScene'] = self.product_scene
         return params
 
 
@@ -130,3 +143,5 @@ class AlipayVaultingSessionRequest(AlipayRequest):
             self.__is3_ds_authentication = response_body['is3DSAuthentication']
         if 'paymentMethodMetaData' in response_body:
             self.__payment_method_meta_data = response_body['paymentMethodMetaData']
+        if 'productScene' in response_body:
+            self.__product_scene = response_body['productScene']

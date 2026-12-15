@@ -10,6 +10,7 @@ class AlipayInquireDirectPaymentRequest(AlipayRequest):
 
         self.__payment_id = None  # type: str
         self.__payment_request_id = None  # type: str
+        self.__merchant_account_id = None  # type: str
         
 
     @property
@@ -32,6 +33,16 @@ class AlipayInquireDirectPaymentRequest(AlipayRequest):
     @payment_request_id.setter
     def payment_request_id(self, value):
         self.__payment_request_id = value
+    @property
+    def merchant_account_id(self):
+        """
+        The unique ID to identify a merchant account.  Note: Specify this parameter when you use a single client ID across multiple locations.  More information:  Maximum length: 32 characters
+        """
+        return self.__merchant_account_id
+
+    @merchant_account_id.setter
+    def merchant_account_id(self, value):
+        self.__merchant_account_id = value
 
 
     def to_ams_json(self): 
@@ -45,6 +56,8 @@ class AlipayInquireDirectPaymentRequest(AlipayRequest):
             params['paymentId'] = self.payment_id
         if hasattr(self, "payment_request_id") and self.payment_request_id is not None:
             params['paymentRequestId'] = self.payment_request_id
+        if hasattr(self, "merchant_account_id") and self.merchant_account_id is not None:
+            params['merchantAccountId'] = self.merchant_account_id
         return params
 
 
@@ -55,3 +68,5 @@ class AlipayInquireDirectPaymentRequest(AlipayRequest):
             self.__payment_id = response_body['paymentId']
         if 'paymentRequestId' in response_body:
             self.__payment_request_id = response_body['paymentRequestId']
+        if 'merchantAccountId' in response_body:
+            self.__merchant_account_id = response_body['merchantAccountId']
