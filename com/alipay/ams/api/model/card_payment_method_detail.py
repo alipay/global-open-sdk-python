@@ -49,6 +49,7 @@ class CardPaymentMethodDetail:
         self.__sca_exemption_indicator = None  # type: str
         self.__enable_authentication_upgrade = None  # type: str
         self.__mpi_data = None  # type: MpiData
+        self.__card_bin = None  # type: str
         
 
     @property
@@ -134,7 +135,7 @@ class CardPaymentMethodDetail:
     @property
     def expiry_year(self):
         """
-        The year the card expires. Pass in the last two digits of the year number. For example, if the expiration year is 2025, the value of this parameter is 25.   More information:  Maximum length: 2 characters
+        Last two digits of the card expiry year as a string. Returned for successful CARD vaulting results.
         """
         return self.__expiry_year
 
@@ -144,7 +145,7 @@ class CardPaymentMethodDetail:
     @property
     def expiry_month(self):
         """
-        The month the card expires. Pass in two digits representing the month. For example, if the expiration month is February, the value of this parameter is 02.   More information:  Maximum length: 2 characters
+        Card expiry month as a two-digit string. Returned for successful CARD vaulting results.
         """
         return self.__expiry_month
 
@@ -204,7 +205,7 @@ class CardPaymentMethodDetail:
     @property
     def fingerprint(self):
         """
-        System-generated card identifier for deduplication. In AMS vaulting, it is a stable 64-character lowercase hexadecimal string, independent of cardToken. Returned when result.resultStatus is S and card information is available; inquireVaulting also requires vaultingStatus SUCCESS. Otherwise omitted, never null. Do not include in merchant requests.
+        Stable fingerprint for the same card and merchant: 64 lowercase hexadecimal characters. Returned on successful CARD vaulting when card details are available; otherwise omitted, never null.
         """
         return self.__fingerprint
 
@@ -224,7 +225,7 @@ class CardPaymentMethodDetail:
     @property
     def funding(self):
         """
-        The funding type of the card.  Valid values are:  CREDIT: indicates a credit card. DEBIT: indicates a debit card. PREPAID: indicates a prepaid card. CHARGE: indicates a charge card. DEFERRED_DEBIT: indicates a deferred debit card.  This parameter is returned when the value of paymentMethodType is CARD and the information is available from the channel.
+        Card funding type: CREDIT, DEBIT, PREPAID, CHARGE, or DEFERRED_DEBIT. Unknown channel funding returns null. Consumers must tolerate null and future values.
         """
         return self.__funding
 
@@ -264,7 +265,7 @@ class CardPaymentMethodDetail:
     @property
     def issuer_name(self):
         """
-        The issuer name of the card.  This parameter is returned when the value of paymentMethodType is CARD and the information is available from the channel.
+        Card issuer name, up to 128 characters. Returned for successful CARD vaulting results.
         """
         return self.__issuer_name
 
@@ -274,7 +275,7 @@ class CardPaymentMethodDetail:
     @property
     def issuing_country(self):
         """
-        The issuing country of the card. The value of this parameter is a 2-letter country code that follows ISO 3166 Country Codes standard.  This parameter is returned when the value of paymentMethodType is CARD and the information is available from the channel.
+        Two-letter issuing country code. Returned for successful CARD vaulting results.
         """
         return self.__issuing_country
 
@@ -283,8 +284,8 @@ class CardPaymentMethodDetail:
         self.__issuing_country = value
     @property
     def last_four(self):
-        """Gets the last_four of this CardPaymentMethodDetail.
-        
+        """
+        Last four digits of the card number. Returned for successful CARD vaulting results.
         """
         return self.__last_four
 
@@ -293,9 +294,7 @@ class CardPaymentMethodDetail:
         self.__last_four = value
     @property
     def cardholder_name(self):
-        """Gets the cardholder_name of this CardPaymentMethodDetail.
-        
-        """
+        """Cardholder name. First and last names can be null when only a full name is provided."""
         return self.__cardholder_name
 
     @cardholder_name.setter
@@ -421,6 +420,16 @@ class CardPaymentMethodDetail:
     @mpi_data.setter
     def mpi_data(self, value):
         self.__mpi_data = value
+    @property
+    def card_bin(self):
+        """
+        Card BIN: the first six or eight digits. Returned for successful CARD vaulting results.
+        """
+        return self.__card_bin
+
+    @card_bin.setter
+    def card_bin(self, value):
+        self.__card_bin = value
 
 
     
@@ -501,6 +510,8 @@ class CardPaymentMethodDetail:
             params['enableAuthenticationUpgrade'] = self.enable_authentication_upgrade
         if hasattr(self, "mpi_data") and self.mpi_data is not None:
             params['mpiData'] = self.mpi_data
+        if hasattr(self, "card_bin") and self.card_bin is not None:
+            params['cardBin'] = self.card_bin
         return params
 
 
@@ -587,3 +598,5 @@ class CardPaymentMethodDetail:
         if 'mpiData' in response_body:
             self.__mpi_data = MpiData()
             self.__mpi_data.parse_rsp_body(response_body['mpiData'])
+        if 'cardBin' in response_body:
+            self.__card_bin = response_body['cardBin']

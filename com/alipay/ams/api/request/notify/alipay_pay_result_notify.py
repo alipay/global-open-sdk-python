@@ -77,6 +77,7 @@ class AlipayPayResultNotify(AlipayNotify):
 
     @property
     def payment_result_info(self):
+        """Payment result data. The fingerprint is returned when result.resultStatus is S and card details are available; otherwise omitted, never null."""
         return self.__payment_result_info
 
     @property
