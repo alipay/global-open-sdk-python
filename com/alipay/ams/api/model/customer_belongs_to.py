@@ -33,6 +33,8 @@ class CustomerBelongsTo(Enum):
     EASYPAISA = "EASYPAISA"
     DIRECTDEBIT_YAPILY = "DIRECTDEBIT_YAPILY"
     ANTOM_BIZ_ACCOUNT = "ANTOM_BIZ_ACCOUNT"
+    WECHATPAY = "WECHATPAY"
+    WECHATPAY_HK = "WECHATPAY_HK"
 
     def to_ams_dict(self) -> str:
         return {
@@ -66,6 +68,8 @@ class CustomerBelongsTo(Enum):
             "EASYPAISA": "EASYPAISA",
             "DIRECTDEBIT_YAPILY": "DIRECTDEBIT_YAPILY",
             "ANTOM_BIZ_ACCOUNT": "ANTOM_BIZ_ACCOUNT",
+            "WECHATPAY": "WECHATPAY",
+            "WECHATPAY_HK": "WECHATPAY_HK",
         }[self.name]
 
     @staticmethod
@@ -133,6 +137,10 @@ class CustomerBelongsTo(Enum):
             return CustomerBelongsTo.DIRECTDEBIT_YAPILY
         if CustomerBelongsTo.ANTOM_BIZ_ACCOUNT.value == value:
             return CustomerBelongsTo.ANTOM_BIZ_ACCOUNT
+        if CustomerBelongsTo.WECHATPAY.value == value:
+            return CustomerBelongsTo.WECHATPAY
+        if CustomerBelongsTo.WECHATPAY_HK.value == value:
+            return CustomerBelongsTo.WECHATPAY_HK
         for member in CustomerBelongsTo:
             if member.to_ams_dict() == value:
                 return member
