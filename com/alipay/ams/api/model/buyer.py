@@ -26,6 +26,7 @@ class Buyer:
         self.__date_of_first_paid_purchase = None  # type: str
         self.__tax_ids = None  # type: [BuyerTaxId]
         self.__business_address = None  # type: Address
+        self.__billing_customer_id = None  # type: str
         
 
     @property
@@ -188,6 +189,16 @@ class Buyer:
     @business_address.setter
     def business_address(self, value):
         self.__business_address = value
+    @property
+    def billing_customer_id(self):
+        """
+        Billing customer ID for pay and createPaymentSession. Omit this field in APIs that do not document support.
+        """
+        return self.__billing_customer_id
+
+    @billing_customer_id.setter
+    def billing_customer_id(self, value):
+        self.__billing_customer_id = value
 
 
     
@@ -226,6 +237,8 @@ class Buyer:
             params['taxIds'] = self.tax_ids
         if hasattr(self, "business_address") and self.business_address is not None:
             params['businessAddress'] = self.business_address
+        if hasattr(self, "billing_customer_id") and self.billing_customer_id is not None:
+            params['billingCustomerId'] = self.billing_customer_id
         return params
 
 
@@ -271,3 +284,5 @@ class Buyer:
         if 'businessAddress' in response_body:
             self.__business_address = Address()
             self.__business_address.parse_rsp_body(response_body['businessAddress'])
+        if 'billingCustomerId' in response_body:
+            self.__billing_customer_id = response_body['billingCustomerId']

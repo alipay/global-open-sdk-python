@@ -205,7 +205,7 @@ class CardPaymentMethodDetail:
     @property
     def fingerprint(self):
         """
-        Stable fingerprint for the same card and merchant: 64 lowercase hexadecimal characters. Returned on successful CARD vaulting when card details are available; otherwise omitted, never null.
+        Stable card fingerprint: 64 lowercase hexadecimal characters. Returned on successful CARD vaulting when card details are available; otherwise omitted, never null.
         """
         return self.__fingerprint
 
@@ -294,7 +294,9 @@ class CardPaymentMethodDetail:
         self.__last_four = value
     @property
     def cardholder_name(self):
-        """Cardholder name. First and last names can be null when only a full name is provided."""
+        """Gets the cardholder_name of this CardPaymentMethodDetail.
+        
+        """
         return self.__cardholder_name
 
     @cardholder_name.setter
