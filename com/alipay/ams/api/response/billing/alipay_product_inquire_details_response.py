@@ -1,6 +1,6 @@
 import json
 from com.alipay.ams.api.model.result import Result
-from com.alipay.ams.api.model.price import Price
+from com.alipay.ams.api.model.product_default_price import ProductDefaultPrice
 
 
 
@@ -17,12 +17,12 @@ class AlipayProductInquireDetailsResponse(AlipayResponse):
         self.__description = None  # type: str
         self.__images = None  # type: [str]
         self.__unit_label = None  # type: str
-        self.__metadata = None  # type: str
+        self.__metadata = None  # type: {str: (bool, date, datetime, dict, float, int, list, str, none_type)}
         self.__active = None  # type: bool
         self.__created_at = None  # type: str
         self.__deactivated_at = None  # type: str
         self.__updated_at = None  # type: str
-        self.__prices = None  # type: [Price]
+        self.__prices = None  # type: [ProductDefaultPrice]
         self.__product_request_id = None  # type: str
         self.parse_rsp_body(rsp_body) 
 
@@ -100,7 +100,7 @@ class AlipayProductInquireDetailsResponse(AlipayResponse):
     @property
     def metadata(self):
         """
-        Custom key-value metadata stored as JSON string. O - May be null in the response when the value is not set The value must be a valid JSON object string. Returned only when result.resultCode is SUCCESS.
+        Product metadata as a JSON object. Returned only when result.resultCode is SUCCESS and metadata was set.
         """
         return self.__metadata
 
@@ -234,7 +234,7 @@ class AlipayProductInquireDetailsResponse(AlipayResponse):
         if 'prices' in response_body:
             self.__prices = []
             for item in response_body['prices']:
-                obj = Price()
+                obj = ProductDefaultPrice()
                 obj.parse_rsp_body(item)
                 self.__prices.append(obj)
         if 'productRequestId' in response_body:
