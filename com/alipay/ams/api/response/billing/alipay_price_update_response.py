@@ -26,7 +26,7 @@ class AlipayPriceUpdateResponse(AlipayResponse):
         self.__included_quantity = None  # type: int
         self.__tiers_mode = None  # type: str
         self.__tiers = None  # type: [Tier]
-        self.__metadata = None  # type: str
+        self.__metadata = None  # type: {str: (bool, date, datetime, dict, float, int, list, str, none_type)}
         self.__created_at = None  # type: str
         self.__deactivated_at = None  # type: str
         self.__updated_at = None  # type: str
@@ -177,7 +177,7 @@ class AlipayPriceUpdateResponse(AlipayResponse):
     @property
     def metadata(self):
         """
-        Custom metadata encoded as a JSON object string. The returned value reflects the full stored metadata after replacement. PII must not be stored. Returned only when result.resultCode is SUCCESS.
+        Price metadata as a JSON object. May be null when not set.
         """
         return self.__metadata
 

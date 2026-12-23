@@ -27,7 +27,7 @@ class AlipayPriceCreateResponse(AlipayResponse):
         self.__included_quantity = None  # type: int
         self.__tiers_mode = None  # type: str
         self.__tiers = None  # type: [Tier]
-        self.__metadata = None  # type: str
+        self.__metadata = None  # type: {str: (bool, date, datetime, dict, float, int, list, str, none_type)}
         self.__created_at = None  # type: str
         self.__updated_at = None  # type: str
         self.__default_price = None  # type: bool
@@ -187,7 +187,7 @@ class AlipayPriceCreateResponse(AlipayResponse):
     @property
     def metadata(self):
         """
-        Metadata encoded as a JSON object string. Returned only when &#x60;result.resultCode&#x60; is &#x60;SUCCESS&#x60; and metadata was set. The SDK must expose the stored string unchanged.
+        Price metadata as a JSON object. May be null when not set.
         """
         return self.__metadata
 

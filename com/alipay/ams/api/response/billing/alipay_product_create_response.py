@@ -17,7 +17,7 @@ class AlipayProductCreateResponse(AlipayResponse):
         self.__description = None  # type: str
         self.__images = None  # type: [str]
         self.__unit_label = None  # type: str
-        self.__metadata = None  # type: str
+        self.__metadata = None  # type: {str: (bool, date, datetime, dict, float, int, list, str, none_type)}
         self.__active = None  # type: bool
         self.__created_at = None  # type: str
         self.__deactivated_at = None  # type: str
@@ -108,7 +108,7 @@ class AlipayProductCreateResponse(AlipayResponse):
     @property
     def metadata(self):
         """
-        Metadata encoded as a JSON object string. Returned only when &#x60;result.resultCode&#x60; is &#x60;SUCCESS&#x60; and metadata was set. The SDK must expose the stored string unchanged.
+        Product metadata as a JSON object. Returned only when result.resultCode is SUCCESS and metadata was set.
         """
         return self.__metadata
 

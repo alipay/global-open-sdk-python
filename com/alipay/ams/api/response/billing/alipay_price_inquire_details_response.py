@@ -26,7 +26,7 @@ class AlipayPriceInquireDetailsResponse(AlipayResponse):
         self.__included_quantity = None  # type: int
         self.__tiers_mode = None  # type: str
         self.__tiers = None  # type: [Tier]
-        self.__metadata = None  # type: str
+        self.__metadata = None  # type: {str: (bool, date, datetime, dict, float, int, list, str, none_type)}
         self.__created_at = None  # type: str
         self.__deactivated_at = None  # type: str
         self.__updated_at = None  # type: str
@@ -177,7 +177,7 @@ class AlipayPriceInquireDetailsResponse(AlipayResponse):
     @property
     def metadata(self):
         """
-        Custom key-value metadata. O - May be null in the response when the value is not set The value must be a valid JSON object string. Returned only when result.resultCode is SUCCESS.
+        Price metadata as a JSON object. May be null when not set.
         """
         return self.__metadata
 
