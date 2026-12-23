@@ -62,6 +62,7 @@ class AlipayPayRequest(AlipayRequest):
         self.__invoice_creation = None  # type: PayInvoiceCreation
         self.__merchant_subscription_info = None  # type: MerchantSubscriptionInfo
         self.__subscription = None  # type: InlinePaySubscription
+        self.__enable_installment_collection = None  # type: bool
         
 
     @property
@@ -404,6 +405,16 @@ class AlipayPayRequest(AlipayRequest):
     @subscription.setter
     def subscription(self, value):
         self.__subscription = value
+    @property
+    def enable_installment_collection(self):
+        """
+        For CARD payments, set this field to true to have Antom collect installment information on an intermediate page. If creditPayPlan is provided, the buyer cannot change the specified number of installments. If the card does not support installments, the payment fails. Set this field to false or omit it (default) to skip collection.
+        """
+        return self.__enable_installment_collection
+
+    @enable_installment_collection.setter
+    def enable_installment_collection(self, value):
+        self.__enable_installment_collection = value
 
 
     def to_ams_json(self): 
@@ -481,6 +492,8 @@ class AlipayPayRequest(AlipayRequest):
             params['merchantSubscriptionInfo'] = self.merchant_subscription_info
         if hasattr(self, "subscription") and self.subscription is not None:
             params['subscription'] = self.subscription
+        if hasattr(self, "enable_installment_collection") and self.enable_installment_collection is not None:
+            params['enableInstallmentCollection'] = self.enable_installment_collection
         return params
 
 
@@ -575,3 +588,5 @@ class AlipayPayRequest(AlipayRequest):
         if 'subscription' in response_body:
             self.__subscription = InlinePaySubscription()
             self.__subscription.parse_rsp_body(response_body['subscription'])
+        if 'enableInstallmentCollection' in response_body:
+            self.__enable_installment_collection = response_body['enableInstallmentCollection']
