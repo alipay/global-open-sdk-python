@@ -1,6 +1,6 @@
 import json
 from com.alipay.ams.api.model.result import Result
-from com.alipay.ams.api.model.product_default_price import ProductDefaultPrice
+from com.alipay.ams.api.model.price import Price
 
 
 
@@ -22,7 +22,7 @@ class AlipayProductInquireDetailsResponse(AlipayResponse):
         self.__created_at = None  # type: str
         self.__deactivated_at = None  # type: str
         self.__updated_at = None  # type: str
-        self.__prices = None  # type: [ProductDefaultPrice]
+        self.__prices = None  # type: [Price]
         self.__product_request_id = None  # type: str
         self.parse_rsp_body(rsp_body) 
 
@@ -234,7 +234,7 @@ class AlipayProductInquireDetailsResponse(AlipayResponse):
         if 'prices' in response_body:
             self.__prices = []
             for item in response_body['prices']:
-                obj = ProductDefaultPrice()
+                obj = Price()
                 obj.parse_rsp_body(item)
                 self.__prices.append(obj)
         if 'productRequestId' in response_body:
