@@ -7,6 +7,7 @@ from com.alipay.ams.api.model.event_payload import EventPayload
 class Event:
     def __init__(self):
         
+        self.usage_scenario = None  # Send SUBSCRIPTION for every event.
         self.__idempotency_key = None  # type: str
         self.__event_timestamp = None  # type: int
         self.__payload = None  # type: EventPayload
@@ -48,6 +49,8 @@ class Event:
 
     def to_ams_dict(self):
         params = dict()
+        if self.usage_scenario is not None:
+            params['usageScenario'] = self.usage_scenario
         if hasattr(self, "idempotency_key") and self.idempotency_key is not None:
             params['idempotencyKey'] = self.idempotency_key
         if hasattr(self, "event_timestamp") and self.event_timestamp is not None:
@@ -60,6 +63,8 @@ class Event:
     def parse_rsp_body(self, response_body):
         if isinstance(response_body, str): 
             response_body = json.loads(response_body)
+        if 'usageScenario' in response_body:
+            self.usage_scenario = response_body['usageScenario']
         if 'idempotencyKey' in response_body:
             self.__idempotency_key = response_body['idempotencyKey']
         if 'eventTimestamp' in response_body:
