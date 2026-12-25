@@ -1,0 +1,27 @@
+com/alipay/ams/api/model/tax_transaction.py
+  s_6275d16e6a46a3::t_eba5c0e624a317 85,95
+com/alipay/ams/api/request/billing/alipay_tax_create_transaction_request.py
+  s_6275d16e6a46a3::t_59c532e60e4423 1-104
+com/alipay/ams/api/request/billing/alipay_tax_reverse_transaction_request.py
+  s_6275d16e6a46a3::t_e5b754f9bf3e1a 1-119
+com/alipay/ams/api/response/billing/alipay_tax_create_transaction_response.py
+  s_6275d16e6a46a3::t_37cf7757c400df 1-86
+com/alipay/ams/api/response/billing/alipay_tax_reverse_transaction_response.py
+  s_6275d16e6a46a3::t_ada4dfe2f2b658 1-135
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "3448d59d6fc392a68a043e01f552e7551a878161",
+  "prompts": {},
+  "sessions": {
+    "s_6275d16e6a46a3": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a25a2b-9892-73a2-819f-d2094c55d539",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "什宜 <youhang.you@antgroup.com>"
+    }
+  }
+}
