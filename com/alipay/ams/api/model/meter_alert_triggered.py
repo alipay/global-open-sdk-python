@@ -13,7 +13,7 @@ class MeterAlertTriggered(object):
 
     @property
     def trigger_event_id(self):
-        """Identifier of the trigger event."""
+        """Identifier of this alert occurrence."""
         return self.__trigger_event_id
 
     @trigger_event_id.setter
@@ -49,7 +49,7 @@ class MeterAlertTriggered(object):
 
     @property
     def trigger_time(self):
-        """ISO 8601 timestamp of the trigger event."""
+        """ISO 8601 time when the alert triggered."""
         return self.__trigger_time
 
     @trigger_time.setter
@@ -58,7 +58,7 @@ class MeterAlertTriggered(object):
 
     @property
     def payload(self):
-        """Meter data for the trigger event."""
+        """Customer and meter usage associated with this occurrence."""
         return self.__payload
 
     @payload.setter

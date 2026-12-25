@@ -7,7 +7,7 @@ class MeterAlertTriggeredPayload(object):
 
     @property
     def customer_id(self):
-        """Identifier of the customer associated with the alert."""
+        """Identifier of the customer whose usage triggered the alert."""
         return self.__customer_id
 
     @customer_id.setter
@@ -16,7 +16,7 @@ class MeterAlertTriggeredPayload(object):
 
     @property
     def meter_id(self):
-        """Identifier of the meter associated with the alert."""
+        """Identifier of the meter tracking usage."""
         return self.__meter_id
 
     @meter_id.setter
@@ -25,7 +25,7 @@ class MeterAlertTriggeredPayload(object):
 
     @property
     def value(self):
-        """Meter value reported for the trigger event."""
+        """Metered usage reported with the alert."""
         return self.__value
 
     @value.setter
