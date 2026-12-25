@@ -1,0 +1,14 @@
+com/alipay/ams/api/model/event.py
+  h_1d8ed0d44d1cfd 10,52-53,66-67
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.2",
+  "base_commit_sha": "c080d3145699947a6a6df7cdebf312167024d7ed",
+  "prompts": {},
+  "humans": {
+    "h_1d8ed0d44d1cfd": {
+      "author": "什宜 <youhang.you@antgroup.com>"
+    }
+  }
+}
