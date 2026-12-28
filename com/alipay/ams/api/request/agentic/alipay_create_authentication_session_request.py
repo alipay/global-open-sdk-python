@@ -118,7 +118,7 @@ class AlipayCreateAuthenticationSessionRequest(AlipayRequest):
     @property
     def user_region(self):
         """
-        User country or region as an uppercase ISO 3166-1 alpha-2 two-letter code. Maximum length: 2 characters.
+        Optional user country or region for authentication with or without binding. Use an uppercase ISO 3166-1 alpha-2 code. Maximum length: 2 characters.
         """
         return self.__user_region
 
