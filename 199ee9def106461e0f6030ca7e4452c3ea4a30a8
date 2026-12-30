@@ -1,0 +1,49 @@
+com/alipay/ams/api/model/inline_created_subscription.py
+  s_8c49cd90af0d19::t_85948fd29001d6 1-257
+com/alipay/ams/api/model/inline_created_subscription_item.py
+  s_8c49cd90af0d19::t_da4cf8d2b99c6a 1-67
+com/alipay/ams/api/model/inline_pay_subscription.py
+  s_8c49cd90af0d19::t_44d4a5f16255fa 1-248
+com/alipay/ams/api/model/inline_subscription_address.py
+  s_8c49cd90af0d19::t_328d2425b84db1 1-112
+com/alipay/ams/api/model/inline_subscription_customer_details.py
+  s_8c49cd90af0d19::t_c9f54036d22f4f 1-56
+com/alipay/ams/api/model/inline_subscription_price_item.py
+  s_8c49cd90af0d19::t_26d81992f2d67d 1-69
+com/alipay/ams/api/model/inline_subscription_trial_settings.py
+  s_8c49cd90af0d19::t_c6c845deade33c 1-52
+com/alipay/ams/api/model/subscription_retry_config.py
+  s_8c49cd90af0d19::t_c949069bd3cabd 1-101
+com/alipay/ams/api/model/subscription_retry_group.py
+  s_8c49cd90af0d19::t_ae7005cb11c4d5 1-52
+com/alipay/ams/api/request/billing/alipay_subscription_settings_inquire_retry_setting_request.py
+  s_8c49cd90af0d19::t_599c53347e19a4 1-22
+com/alipay/ams/api/request/billing/alipay_subscription_settings_update_retry_setting_request.py
+  s_8c49cd90af0d19::t_48cbc5bf809d65 1-44
+com/alipay/ams/api/request/pay/alipay_pay_request.py
+  s_8c49cd90af0d19::t_a66fc58c7f99e2 21,64,397-406,482-483,575-577
+com/alipay/ams/api/response/billing/alipay_subscription_settings_inquire_retry_setting_response.py
+  s_8c49cd90af0d19::t_dedf6278cb90b4 1-73
+com/alipay/ams/api/response/billing/alipay_subscription_settings_update_retry_setting_response.py
+  s_8c49cd90af0d19::t_8526ac9c1e8137 1-73
+com/alipay/ams/api/response/pay/alipay_pay_response.py
+  s_8c49cd90af0d19::t_d2a05ac082b238 17,59-60,384-403,474-477,565-569
+templates/model.mustache
+  s_8c49cd90af0d19::t_9b71046892782b 9
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "199ee9def106461e0f6030ca7e4452c3ea4a30a8",
+  "prompts": {},
+  "sessions": {
+    "s_8c49cd90af0d19": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2730c-9800-7542-8a72-4bee1e644127",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "什宜 <youhang.you@antgroup.com>"
+    }
+  }
+}

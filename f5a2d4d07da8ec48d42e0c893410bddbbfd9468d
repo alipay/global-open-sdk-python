@@ -1,0 +1,21 @@
+README.md
+  s_821581e9b1fed5::t_013eb9c07afda0 3
+com/alipay/ams/api/_version.py
+  s_821581e9b1fed5::t_a7c368d41faac1 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.3",
+  "base_commit_sha": "f5a2d4d07da8ec48d42e0c893410bddbbfd9468d",
+  "prompts": {},
+  "sessions": {
+    "s_821581e9b1fed5": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2c4ac-fffc-7f33-a496-c87a5427b7f4",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "什宜 <youhang.you@antgroup.com>"
+    }
+  }
+}
