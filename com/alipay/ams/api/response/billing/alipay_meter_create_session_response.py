@@ -38,7 +38,7 @@ class AlipayMeterCreateSessionResponse(AlipayResponse):
     @property
     def session_expiry_time(self):
         """
-        The session expiry time. Maximum length: 13 characters. Note: See documentation for details.
+        The session expiration time in UTC, formatted as an ISO 8601 string with second precision. Example: 2026-12-30T06:00:00Z. Note: See documentation for details.
         """
         return self.__session_expiry_time
 
