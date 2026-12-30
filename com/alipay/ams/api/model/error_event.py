@@ -8,7 +8,7 @@ class ErrorEvent:
 
         self.__error_code = None  # type: str
         self.__idempotency_key = None  # type: str
-        self.__event_timestamp = None  # type: int
+        self.__event_timestamp = None  # type: str
         self.__payload = None  # type: EventPayload
 
 
@@ -37,7 +37,8 @@ class ErrorEvent:
     @property
     def event_timestamp(self):
         """
-        The original event timestamp, 13-digit millisecond timestamp.
+        The optional original event time in ISO 8601 UTC format with second precision,
+        for example 2026-12-30T06:00:00Z. Omitted if the time is missing or cannot be parsed.
         """
         return self.__event_timestamp
 
